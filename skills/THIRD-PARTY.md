@@ -72,6 +72,7 @@ Note: `debugging-strategies` and `uncle-bob-craft` from
 | Skill | Was | Adopted | Why |
 |---|---|---|---|
 | verification-before-completion | `obra/superpowers/skills/` @ `2ce8aa15` | 2026-11-29 | Stopped being an external dependency so the verification *chain* rules could be added in place: implemented ≠ deployed ≠ externally verified, author-as-worst-verifier, silent-vs-visible gate downgrade. Now canonical in `skills/verification-before-completion/`; edit here, not in `~/.agents/skills/`. |
+| karpathy-guidelines | `multica-ai/andrej-karpathy-skills/skills/` @ `2c60614` | 2026-11-29 | Adopted to fix trigger starvation: the upstream description ("use when writing, reviewing, or refactoring code") lost every trigger race against the more specific workflow-discipline skills, so it was installed for two months and rarely fired. Its four pillar sections are unchanged and verbatim; only the description was rewritten to name concrete trigger moments (first edit, unrequested abstraction, no verifiable success criterion, unknown failure mode) plus a sibling-boundary note against `grounding-before-coding` and `scoping-changes`. Was declared in `~/.apm/apm.yml` only — it never had a row in the global table above. Now canonical in `skills/karpathy-guidelines/`; edit here, not in `~/.agents/skills/`. |
 
 ## Superseded / retired
 
