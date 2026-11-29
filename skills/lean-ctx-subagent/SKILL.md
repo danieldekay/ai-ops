@@ -78,8 +78,28 @@ tools and they are 10× cheaper than the child's CLI equivalents. Extract:
 
 - 2–4 vetted file paths (verify they exist and are the RIGHT ones — a wrong brief
   costs the child one targeted grep, not a fail)
+- the **starting package** (2026-11-25, Daniel): paths + symbols + starting
+  points — key symbols as `path::symbol` with file:line, the entry points, and
+  the single file to open first with a one-line why. A dispatch without a
+  starting package is an unbriefed child; every dispatch brief carries one.
 - one targeted search hint (exact symbol/regex, scoped path)
 - the quality-gate or verification command, if the task mutates code
+
+### 1z. Scouting lanes (2026-11-25): scout + explore are lean-ctx agents
+
+The builtin `scout` is shadowed by a user-scope agent at `~/.pi/agent/agents/scout.md`,
+and a new user agent `explore` exists next to it. Both route through the lean-ctx
+CLI (`explore --citation`, `graph related/impact/symbol/context`, `grep`,
+`read -m map|signatures`, `search-code`) plus `sg`/`ast-grep` for structural
+patterns, and name the shell `shell`/`ctx_shell` (builtin `bash` does not exist
+in child sessions — the worker-shell lesson). `explore` additionally produces
+blast radius and dead-code proof and never edits.
+
+Dispatch rules:
+- Recon lanes: `scout` first, `explore` when caller/callee chains or impact
+  analysis are needed. Both MUST receive the starting package (paths, symbols,
+  entry points) in the brief.
+- Do not dispatch a bare builtin `scout` expecting bash — it has none.
 
 ### 1a. Metric contract — a count must name its evidence artifact (measured 2026-10-24)
 
@@ -108,6 +128,10 @@ Task: <one-paragraph task>
 Pre-vetted file list from the parent (start here, do not explore widely):
 - <path1>
 - <path2>
+Starting package (verify these first, do not rediscover):
+- Entry points: <path::symbol>
+- Key symbols: <path::symbol (lines)>
+- Open first: <path> — <why>
 If none fit, search narrowly (grep <exact symbol> in <scoped path>) before widening.
 
 CLI discipline (you have no MCP ctx_* tools):
