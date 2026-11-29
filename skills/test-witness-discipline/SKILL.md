@@ -16,20 +16,23 @@ metadata:
   category: meta
   overlay_of:
     - "obra/superpowers/test-driven-development"
-    - "obra/superpowers/verification-before-completion"
+  overlay_of_adopted:
+    - "verification-before-completion (adopted from obra/superpowers 2026-11-29, now Daniel-owned)"
 ---
 
 # Test Witness Discipline
 
 ## Why this overlay exists
 
-`test-driven-development` and `verification-before-completion` are third-party
-APM-pack skills installed at `~/.agents/skills/` from the repo's manifest.
-We do **not** edit installed third-party copies — reinstall/update overwrites
-in-place edits, and authored-IP hygiene says a dependency is not ours to patch.
-Instead, our conventions live here in ai-ops and this skill overlays both
-third-party skills: it does not repeat their whole content, it adds the
-hardened rules that are Daniel's.
+`test-driven-development` is a third-party APM-pack skill installed at
+`~/.agents/skills/` from the repo's manifest. `verification-before-completion`
+was third-party too, but was adopted into `~/coding/ai-ops/skills/` on
+2026-11-29 and is now Daniel-owned and editable in place.
+For the third-party copy (`test-driven-development`) we do **not** edit the
+installed copy — reinstall/update overwrites in-place edits, and authored-IP
+hygiene says a dependency is not ours to patch. Our conventions live here in
+ai-ops and this skill overlays both skills: it does not repeat their whole
+content, it adds the hardened rules that are Daniel's.
 
 Read the two third-party skills for the base method; apply this overlay on top.
 

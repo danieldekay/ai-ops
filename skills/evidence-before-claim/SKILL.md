@@ -22,8 +22,9 @@ because the principle alone has not been enough — the same partial-gate-set re
 caught by pi-warden in at least four sessions (2026-10-21 commit-without-add, 2026-10-22
 Debbie mail "verified end-to-end", 2026-10-22 ansible, 2026-10-23 tmd_core ×3 in one session).
 
-Do not edit `verification-before-completion` in place — it is an APM dependency from
-`obra/superpowers`. Keep improvements here.
+`verification-before-completion` is now Daniel-owned — adopted from `obra/superpowers`
+(2026-11-29) and canonicalized in `~/coding/ai-ops/skills/verification-before-completion/`.
+Edit it in place; keep report-level gate improvements here.
 
 ## When to Use
 

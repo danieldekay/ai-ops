@@ -33,10 +33,12 @@ ai-ops/
 
 | Skill | Description |
 |-------|-------------|
+| [adding-dependencies](skills/adding-dependencies/) | Exhaust-what-you-have ladder, vetting questions, and pin-and-prove dependency updates |
 | [anvil-beads](skills/anvil-beads/) | Evidence-first coding verification and adversarial review gates on Beads |
 | [brainstorming](skills/brainstorming/) | Structured brainstorming before creative or feature work |
 | [citation-management](skills/citation-management/) | Academic citation search, validation, and BibTeX generation |
 | [cloudflare-dns](skills/cloudflare-dns/) | Cloudflare DNS management |
+| [concurrent-session-safety](skills/concurrent-session-safety/) | Destructive-op guards, one-writer-per-file, and confirmation authority when working beside concurrent agent sessions |
 | [context-efficiency](skills/context-efficiency/) | Token-efficient context hygiene for AI sessions |
 | [context-map](skills/context-map/) | Generate a relevant-file map before making changes |
 | [copilot-control-plane-architecture](skills/copilot-control-plane-architecture/) | GitHub Copilot architecture guidance |
@@ -48,6 +50,8 @@ ai-ops/
 | [dk-flavored-spec-kit](skills/dk-flavored-spec-kit/) | Personalized spec-driven development workflow |
 | [dk.v2.deep-research](skills/dk.v2.deep-research/) | Modular deep research pipeline v2 with parallel gather tracks |
 | [frontend-navigator](skills/navigator-frontend/) | Routes to frontend, UI, and design system skills |
+| [grounding-before-coding](skills/grounding-before-coding/) | Map the real code and data, quote evidence, never guess conventions before the first line |
+| [handling-failures](skills/handling-failures/) | The no-silent-swallows contract for error paths, fallbacks, retries, and degraded modes |
 | [information-architecture](skills/information-architecture/) | IA design for clarity and discoverability |
 | [lean-ctx-subagent](skills/lean-ctx-subagent/) | Dispatch subagents via lean-ctx coordination tools |
 | [lean-ctx-routing-overlay](skills/lean-ctx-routing-overlay/) | Overlay for lean-ctx: fallback routing when native file search/read tools are denied |
@@ -56,12 +60,14 @@ ai-ops/
 | [raindrop](skills/raindrop/) | Save and retrieve bookmarks via Raindrop.io |
 | [refactor-plan](skills/refactor-plan/) | Plan multi-file refactors with impact analysis before coding |
 | [research-navigator](skills/navigator-research/) | Routes to research and information-gathering skills |
+| [scoping-changes](skills/scoping-changes/) | Size fixes to their trigger, decompose instead of descoping, drive approved plans to completion |
 | [skill-management](skills/skill-management/) | Manage AI agent skills across harnesses using APM |
 | [solution-report](skills/solution-report/) | Write a structured best-practice report after solving a non-trivial problem, filed for long-term memory |
 | [testing-navigator](skills/navigator-testing/) | Routes to testing and quality assurance skills |
 | [thinking-frameworks](skills/thinking-frameworks/) | Structured thinking patterns for agent self-reflection |
 | [thinking-navigator](skills/navigator-thinking/) | Routes to reasoning and analytical thinking skills |
 | [writing-navigator](skills/navigator-writing/) | Routes to writing and communication skills |
+| [writing-unit-tests](skills/writing-unit-tests/) | Behavior-first unit-test craft: contract over implementation, naming, determinism, mock policy |
 | [zettelkasten](skills/zettelkasten/) | Zettelkasten knowledge management workflow |
 | [zettelkasten-mcp](skills/zettelkasten-mcp/) | Zettelkasten via MCP tools |
 | [zettelkasten-orchestrator](skills/zettelkasten-orchestrator/) | Orchestrate Zettelkasten workflows at scale |

@@ -14,7 +14,6 @@ skill** (owned, references the original) — existing examples in
 |---|---|---|---|
 | systematic-debugging | `obra/superpowers/skills/` | root-cause debugging before fixing | workflow discipline |
 | test-driven-development | `obra/superpowers/skills/` | red-green-refactor discipline | workflow discipline |
-| verification-before-completion | `obra/superpowers/skills/` | evidence before success claims | workflow discipline |
 | requesting-code-review | `obra/superpowers/skills/` | how to ask for review | workflow discipline |
 | receiving-code-review | `obra/superpowers/skills/` | how to process review feedback | workflow discipline |
 | writing-plans | `obra/superpowers/skills/` | multi-step task planning | workflow discipline |
@@ -67,6 +66,12 @@ Also authored + already canonical in ai-ops: `zettelkasten-orchestrator`
 Note: `debugging-strategies` and `uncle-bob-craft` from
 `sickn33/agentic-awesome-skills` exist upstream but are NOT installed anywhere
 — dropped from the manual list 2026-10-21 (re-add via APM if wanted).
+
+## Adopted from third-party (now authored — no longer a dependency)
+
+| Skill | Was | Adopted | Why |
+|---|---|---|---|
+| verification-before-completion | `obra/superpowers/skills/` @ `2ce8aa15` | 2026-11-29 | Stopped being an external dependency so the verification *chain* rules could be added in place: implemented ≠ deployed ≠ externally verified, author-as-worst-verifier, silent-vs-visible gate downgrade. Now canonical in `skills/verification-before-completion/`; edit here, not in `~/.agents/skills/`. |
 
 ## Superseded / retired
 
