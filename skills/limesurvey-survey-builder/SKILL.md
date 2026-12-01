@@ -1,6 +1,6 @@
 ---
 name: limesurvey-survey-builder
-description: Generate, validate, and deploy LimeSurvey surveys using a markdown-first pipeline. Use when asked to create, edit, or deploy a LimeSurvey survey as a markdown file, when running `limesurvey validate`, `limesurvey convert`, or `limesurvey api` CLI commands. Covers markdown schema, question types, relevance/branching logic, parser quirks, and the full validate→convert→deploy workflow.
+description: Generate, validate, and deploy LimeSurvey surveys using a markdown-first pipeline. Use when asked to create, edit, or deploy a LimeSurvey survey as a markdown file, when working with survey projects like rnt-community-survey or a hosted instance such as survey.tangoresearch.net, when running `limesurvey validate`, `limesurvey convert`, or `limesurvey api` CLI commands. Covers markdown schema, question types, relevance/branching logic, parser quirks, and the full validate→convert→deploy workflow.
 license: Complete terms in LICENSE.txt
 ---
 
