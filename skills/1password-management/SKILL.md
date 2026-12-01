@@ -33,6 +33,31 @@ export OP_SERVICE_ACCOUNT_TOKEN="<token>"
 
 **Key Point**: Modern 1Password CLI uses desktop app integration. No password typing needed when using Touch ID.
 
+### Ansible Single-Approval Pattern
+
+For local Ansible work, prefer a **single interactive approval** that mints a short-lived
+service-account token, then reuse that token for all subsequent `op` lookups.
+
+```bash
+# Bootstrap once per hour (needs personal 1Password session the first time)
+bash scripts/setup-op-service-account.sh
+
+# Load cached token + sudo password into current shell
+source scripts/setup-session.sh
+
+# Or use the subshell wrapper for one-off playbook runs
+bash scripts/run-ansible.sh playbooks/g12/authentik-deploy.yml -i inventories/netcup/hosts.yml --check
+```
+
+**Why this matters:** direct `op item get ...` inside many Ansible lookups can trigger repeated approvals with a personal session. Exporting `OP_SERVICE_ACCOUNT_TOKEN` once avoids that churn for read-only automation.
+
+**Validated repo pattern**:
+
+- `scripts/load-op-token.sh` → loads cached `OP_SERVICE_ACCOUNT_TOKEN`
+- `scripts/setup-op-service-account.sh` → creates/refreshes 1h token cache
+- `scripts/setup-session.sh` → sourced helper, loads token + exports `ANSIBLE_BECOME_PASS`
+- `scripts/run-ansible.sh` → subshell wrapper, safe for one-off runs
+
 ### Reading Secrets
 
 ```bash
@@ -179,6 +204,28 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up
 ```
 
 ## Common Workflows
+
+### 0. Run Ansible With One Approval
+
+Use this when a playbook does many 1Password lookups and you want to avoid repeated prompts.
+
+```bash
+cd /path/to/ansible
+
+# Preferred: bootstrap short-lived service-account token once
+bash scripts/setup-op-service-account.sh
+source scripts/setup-session.sh
+uv run ansible-playbook playbooks/g12/authentik-deploy.yml -i inventories/netcup/hosts.yml --check
+
+# One-off alternative: wrapper handles auth in a subshell
+bash scripts/run-ansible.sh playbooks/g12/authentik-deploy.yml -i inventories/netcup/hosts.yml --check
+```
+
+**Critical caveats**:
+
+- `source scripts/setup-session.sh` must stay safe for `zsh` and `bash`: no top-level `set -euo pipefail` / `set -u` in sourced helpers.
+- Wrapper scripts can run safely in a subshell, but **caller pipelines** like `| tail -20` can still hide the true exit code unless the caller shell uses `set -o pipefail`.
+- Prefer stable item IDs for infrastructure secrets when titles may drift.
 
 ### 1. Find Missing Secrets
 

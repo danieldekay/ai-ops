@@ -5,6 +5,13 @@ description: "Store and retrieve bookmarks in Raindrop.io using the Raindrop MCP
 
 # Raindrop Bookmarking Skill
 
+## Pitfalls (measured 2026-10-06)
+
+- **`update_bookmark` cannot move collections** — the tool schema has no `collection_id` param and rejects it at validation ("schema is fal…"). To re-file a bookmark: `delete_bookmark` + `create_bookmark` with `collection_id` (loses the original created date).
+- **`search_bookmarks_by_text` silently misses known-existing bookmarks** (verified: wp-events-plugin.com and conferencesthatwork.com both existed but were absent from results). Fallback: `list_bookmarks` per collection and scan URLs.
+- Text search is fuzzy keyword matching over title + URL only — no full-text search inside article content. Deep material with non-obvious titles is invisible to search.
+- `update_bookmark`'s `tags` param **replaces** the entire tag set, not additive — always pass the complete tag list.
+
 ## Overview
 
 Use the `raindrop/*` MCP tools to save, tag, and retrieve bookmarks in the user's Raindrop.io account. Every useful URL discovered during research, every PDF downloaded, and every tool or documentation page referenced should be bookmarked with structured metadata.

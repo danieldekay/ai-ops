@@ -1,6 +1,6 @@
 ---
 name: citation-management
-description: Comprehensive citation management for academic research. Search Google Scholar and PubMed for papers, extract accurate metadata, validate citations, and generate properly formatted BibTeX entries. This skill should be used when you need to find papers, verify citation information, convert DOIs to BibTeX, or ensure reference accuracy in scientific writing.
+description: Comprehensive citation management for academic research. Search Google Scholar and PubMed for papers, extract accurate metadata, validate citations, audit AI-drafted reference lists (placeholder detection, link verification, publisher tiering via verify_reference_list.py), and generate properly formatted BibTeX entries. This skill should be used when you need to find papers, verify citation information, audit a numbered references block, convert DOIs to BibTeX, or ensure reference accuracy in scientific writing.
 allowed-tools: [Read, Write, Edit, Bash]
 ---
 
@@ -442,6 +442,54 @@ python scripts/format_bibtex.py my_review_references.bib \
   --style nature \
   --output formatted_refs.bib
 ```
+
+## Auditing AI-Drafted Reference Lists
+
+Use when you receive a numbered references block (from an assistant draft, a doc AI, or a
+submission) and must verify every entry before trusting or publishing it. Two halves:
+
+**1. Mechanical half (run the script):**
+
+```bash
+cat references.txt | python scripts/verify_reference_list.py
+python scripts/verify_reference_list.py --file references.txt --json > audit.json
+python scripts/verify_reference_list.py --file references.txt --no-http   # parse-only
+```
+
+The script parses `[n] Title. Source URL: <url>` (also `n. Title … <url>`, bare titles),
+flags LLM placeholder phrases, checks each URL's HTTP status + `<title>`, and tiers the
+publisher domain (1=trusted academic, 2=web/neutral, 3=low-barrier OA suspect).
+
+**2. Semantic half (you, on the flagged entries):**
+
+- **`NO_URL` / `PLACEHOLDER`** — the entry's URL slot holds text like *"No direct web URL
+  available; cite as independent research text"*. Do NOT trust it. Search the **exact
+  title** first — the paper is usually real and findable (rule: real paper + lazy model =
+  placeholder; fabricated paper + lazy model ≈ gone forever, but title-search decides).
+  Example: "Globalization of Argentine Tango…" was annotated "independent research text"
+  yet is a real 2024 article (Studies in Art and Architecture 3(2), 107–112).
+- **`HTTP 401/403/429` (bot-blocked, not dead)** — many repositories and media sites block
+  scrapers; verify via site search before calling it dead. A browser-style UA in the
+  script usually gets through, so a 403 with a browser UA is still suspicious.
+- **`DEAD`** — find the current URL or an archive (Wayback `https://web.archive.org/web/*/<url>`).
+- **`3-low-barrier-oa`** — citable but weak; if the claim is load-bearing, swap for a
+  peer-reviewed equivalent (suggest 2–3 alternatives with DOIs).
+- **Cross-check metadata** (author/year/venue) against the publisher page or CrossRef
+  (`https://api.crossref.org/works/<doi>`).
+
+Output a corrected list in the same `[n] … Source URL: …` format with a one-line verdict
+per entry (✅ real / 🔶 placeholder-replaced / ⚠️ weak-source / ❌ fabrication).
+
+### verify_reference_list.py
+
+Mechanical audit of a pasted/AI-drafted numbered reference list. Stdlib only — runs
+anywhere, no pip installs. Never fabricates; produces JSON for the semantic pass.
+
+**Features**: placeholder-phrase detection, per-URL HTTP status + `<title>` extraction,
+redirect awareness, publisher trust tiering, batched parallel checks (`--workers`).
+
+**Usage**: see the section above; `--json` for machine-readable output, `--no-http` to
+skip network (parse + flag only).
 
 ## Search Strategies
 
