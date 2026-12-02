@@ -116,8 +116,9 @@ Retro items are no longer transient by default. Route each item:
   it — losing a repeated lesson costs more than one extra memory entry.
 
 Present the four boxes, the behavior-analysis findings, and the Pass 3
-skill-health proposals inline with the Pass 4 proposal in the same
-confirmation round and let the user edit them.
+skill-health proposals inline with the Pass 4 proposal in the same round, and
+raise the approval through the `ask_user_question` tool (see the Pass 4
+protocol) so the user can approve or reject each write one by one.
 
 ## Pass 3 — Skill health check
 
@@ -167,13 +168,27 @@ Route each candidate learning with this table:
 
 **Protocol (mandatory):**
 
-1. Present the proposal as a table: `Learning | Destination | Why (one line)`.
+1. Present the proposal as a table in chat: `Learning | Destination | Why (one line)`.
    Include the Pass 2 retro boxes, the behavior-analysis findings with their
    prevention mechanisms, and Pass 3 skill-health proposals in the same round.
-2. Wait for confirmation unless the user has already explicitly authorized the exact
-   write and destinations in the active session. Preserve that authorization; do not ask again.
-3. Apply all confirmed or already-authorized writes in one batch.
-4. Route carefully, but do not repeat a confirmation round the user has already completed.
+   The table stays in chat — it carries the detail that option labels cannot.
+2. Raise the approval with the `ask_user_question` tool, **one question per proposed
+   write**, so the user approves or rejects each write individually instead of
+   replying to a wall of prose. Question shape:
+   - `header`: <=16 characters — a short label for the write (e.g. "Flaw mechanism").
+   - `question`: say what will be written, where, and why, in one or two sentences.
+   - `options`: 2-4. Typically `Approve (Recommended)` plus `Reject`, plus a middle
+     variant when one genuinely exists. Labels are 1-5 words and the real explanation
+     belongs in `description`. Never author an "Other" / "Type something." option —
+     the tool appends one automatically.
+   - Never collapse several writes into one question to save calls: one write, one question.
+3. The tool accepts at most **4 questions per call**. With more than 4 proposals, ask in
+   rounds of <=4 rather than merging proposals into a single question.
+4. Wait for the answers before writing anything.
+5. Skip a question only for a write the user already explicitly authorized earlier in this
+   session — preserve that authorization; do not ask again.
+6. Apply all approved or already-authorized writes in one batch.
+7. Route carefully, but do not repeat a confirmation round the user has already completed.
 
 ## Pass 5 — Open-work check + task scheduling
 
@@ -214,7 +229,8 @@ just in a chat handoff:
 3. **Neither**: fall back to the handoff block's `What Remains` section.
 
 Rules: ask before creating issues/beads (state-changing, repo convention);
-batch proposals into the same confirmation round as Pass 4; one issue/bead per
+batch proposals into the same confirmation round as Pass 4, raised through the
+`ask_user_question` tool with one question per deferred item; one issue/bead per
 deferred item, title + 2-line body with the why and the resume coordinates;
 never schedule task progress or session state — only genuine follow-up work.
 
