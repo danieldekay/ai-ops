@@ -5,20 +5,27 @@ description: >
   transcript evidence packs with light timestamp segments. Use whenever the user
   asks to download captions, extract transcripts, transcribe a podcast episode,
   process a YouTube playlist into text, build a media evidence archive, or fill
-  gaps with local ASR — even if they say Whisper. Prefer existing captions/RSS
-  transcripts first; use the repo Parakeet CLI (not Whisper) only for missing
-  audio. Also use for TangoAtlas / research ingestion workflows that need
+  gaps with local ASR — even if they say Whisper. Routing rule: use
+  human-authored transcripts (publisher/human captions, Podcasting 2.0
+  transcripts, official subtitles) when they exist; run the repo Parakeet CLI
+  (not Whisper) on everything else. YouTube auto-generated captions are NOT an
+  acceptable transcript tier — their presence is the signal that Parakeet ASR
+  is required. Also use for TangoAtlas / research ingestion workflows that need
   provenance, manifests, and segment anchors.
 compatibility: Requires yt-dlp and ffmpeg on PATH. Parakeet ASR needs macOS + VibeSonic Parakeet TDT v3 (or PARAKEET_MODEL_DIR) and the Swift package at PARAKEET_PACKAGE.
 ---
 
 # Media Transcript Ingester
 
-Reusable acquisition workflow: **existing transcripts first**, Parakeet only for gaps, always leave a manifest that shows what is missing.
+Reusable acquisition workflow: **human-authored transcripts first**, Parakeet for everything else, always leave a manifest that shows what is missing.
 
 ## Why this order
 
-Publisher captions and Podcasting 2.0 transcripts are cheaper and often better than ASR — especially for multilingual tango interviews (en/de/es/it). Running ASR on everything wastes compute and can overwrite human-edited text with errors on vocabulary like cabeceo, milonga, cortina, tanda, orchestra and dancer names.
+**Tier 1 — human-authored transcripts** (publisher/human captions, Podcasting 2.0 transcripts, official subtitles). Genuinely better than ASR — especially for multilingual tango interviews (en/de/es/it) and vocabulary like cabeceo, milonga, cortina, tanda, orchestra and dancer names. Use them when they exist.
+
+**Tier 2 — local Parakeet ASR for everything else.** Any video that only offers YouTube auto-generated captions gets Parakeet, not the captions.
+
+**Not a tier — YouTube auto-generated captions.** Never accept them as a capture. Auto-captions corrupt exactly the proper nouns and specialist vocabulary these sources get cited for. Measured examples from a 2026-12-02 re-capture: "Buenos Aires" → "bua a re"; "Salsa version of El Choclo" → "salar version of el choclo"; "milonga" → "me longer"; "you lot" → "you lock". A downstream quote gate then flagged 5 claims as failures and they were "fixed" to match the garble — propagating caption corruption into the evidence base. If auto-captions are the only captions a video offers, that is the signal to download the audio and run Parakeet.
 
 A spoken claim is **evidence of what was said**, not proof that the claim is true. Keep that distinction for any downstream knowledge work.
 
@@ -56,7 +63,7 @@ Input URL or local media
 
 | Input | First path | Fallback |
 |-------|------------|----------|
-| YouTube video / playlist / channel | `scripts/fetch_youtube_subs.sh` | Audio extract → Parakeet |
+| YouTube video / playlist / channel | `scripts/fetch_youtube_subs.sh` — human captions only | Auto-only or missing captions → audio extract → Parakeet |
 | Podcast RSS / Atom URL | `scripts/fetch_podcast_rss.py` | Enclosure audio → Parakeet |
 | Local audio/video file or folder | — | Parakeet directly |
 
@@ -68,9 +75,11 @@ bash "$SKILL_DIR/scripts/fetch_youtube_subs.sh" "$OUT/raw-youtube" \
   "https://www.youtube.com/playlist?list=..."
 ```
 
-Lang prefs default to `en.*,de.*,es.*,it.*`. The script writes `.vtt` + `.info.json` and does **not** download video by default.
+Lang prefs default to `en.*,de.*,es.*,it.*`. The script writes `.vtt` + `.info.json` and does **not** download video by default. It fetches **human-authored captions only** (`--write-subs`); auto-generated captions are skipped unless you pass `--allow-auto` to probe which videos have them.
 
-**Archive caution:** Do not append a video id to `--download-archive` until a caption or Parakeet transcript for that id exists. Otherwise caption-less videos stay skipped forever.
+**Auto-captions caution:** a video whose only captions are YouTube auto-generated counts as *missing*. Auto-captions are never an accepted capture — their presence is the signal that Parakeet ASR is required for that video.
+
+**Archive caution:** Do not append a video id to `--download-archive` until a human-caption or Parakeet transcript for that id exists. Otherwise caption-less videos stay skipped forever.
 
 For items still missing captions:
 
@@ -107,12 +116,12 @@ Create one directory per item (`<stable-id>/`) with `raw/` holding the source tr
 python3 "$SKILL_DIR/scripts/normalize_transcript.py" \
   --raw "$ITEM/raw/captions.en.vtt" \
   --out-dir "$ITEM" \
-  --metadata-extra '{"source_type":"youtube","source_url":"...","transcript_method":"youtube_auto"}'
+  --metadata-extra '{"source_type":"youtube","source_url":"...","transcript_method":"youtube_manual"}'
 ```
 
 Produces `readable.md`, `segments.jsonl`, `metadata.json`. Schema: `references/output-schema.md`.
 
-`transcript_method` values: `youtube_manual` | `youtube_auto` | `podcast_rss` | `parakeet`.
+`transcript_method` values: `youtube_manual` | `podcast_rss` | `parakeet`. Do **not** record `youtube_auto` — auto-generated captions are never an accepted capture; such items must be re-captured with `parakeet`.
 
 ### 6. Manifest (required)
 
@@ -141,7 +150,7 @@ Default `transcript_quality`: `unreviewed`.
 - Manifest counts: `with_transcript` / `missing` / `errors`
 - Flag empty or near-empty body text
 - Record language + method; do not auto-“fix” tango vocabulary in v1
-- Prefer manual captions over auto over Parakeet when several exist
+- Prefer human captions over Parakeet when several exist; never accept auto-generated captions as either
 
 ## Out of scope
 

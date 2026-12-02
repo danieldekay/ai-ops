@@ -4,12 +4,13 @@ description: >
   Use before writing any sentence that claims work is done, fixed, passing, or green —
   and when a completion report is challenged. Triggers: "gates green", "tests pass",
   "all checks pass", "done", "fixed", warden reports "claims checks passed but none ran",
-  "reports completion after N file changes with no test/build/lint". Enforces that every
+  "reports completion after N file changes with no test/build/lint", stating any count or
+  aggregate ("54 sources affected", "grep -c returned N", "how many are broken"). Enforces that every
   claim in a report is backed by command output produced in the same turn, and that the
   checker actually covers the change (right language, right linter, right config).
 author: Daniel Kaesmayr
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: meta
   overlay_of: "obra/superpowers/verification-before-completion"
 ---
@@ -90,6 +91,21 @@ This rule is the report-level sibling of the `verification-before-completion` ga
 - **Line-length heuristics over-report.** Markdownlint MD013 with `"tables": false` and
   `"code_blocks": false` exempts long table rows and code blocks entirely; an `awk length>N`
   check will flag compliant lines. Use the real linter and read its config.
+- **An aggregate count measures strings, not categories.** `grep -c`, `wc -l` and
+  `sort | uniq -c` count *lexical matches*; your claim names a *semantic category*. Before
+  stating any count, print the matched lines and read them. Two measured failures
+  (2026-12-02, tango-organizer-handbook): `grep -c "NOT promoted"` reported **54 breached
+  sources** — reading the files showed **2** real prohibitions, the other 52 being a section
+  *heading* used as a status line; later in the same session a file-wide `grep -c "^- \[x\]"`
+  reported **3 contradictions that were not contradictions**, because those files hold two
+  claim sections (`## Promoted claims` and `## Candidate claims`) and the ticks belonged to
+  the other one. Rule: if the number answers "how many times does this string appear" rather
+  than "how many things are in category X", it is **not evidence** — report the sample you
+  read, or report the count *together with* the sample. Corollary: an alarm-shaped count
+  (surprisingly high, or a zero) is a signal to read the lines, never a signal to raise an
+  alarm. This pattern has now recurred three times across two projects (2026-10-23 tmd_core;
+  2026-12-02 TOH ×2) — project-scoped memories do not transfer, which is why the rule lives
+  here.
 - **A full suite passing is not a claim about an uncollected file.** Check the runner's
   `roots`/`testPathIgnorePatterns` when the change lives outside them.
 - **A child's DONE is a hypothesis.** Re-run the gate yourself from `git`/logs; children have
