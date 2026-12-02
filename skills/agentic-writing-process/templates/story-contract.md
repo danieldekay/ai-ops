@@ -4,6 +4,12 @@
 > 07). The contract locks intention and acceptance criteria — it does NOT
 > dictate prose. Revising the contract is legitimate; silently abandoning
 > it is not.
+>
+> Tier: this full contract is the research-essay tier's pre-drafting
+> artifact. Short vignettes and personal essays draft from the Gut-Check
+> Card (four lines, defined in `SKILL.md`) plus the short-form contract
+> in the article workspace; upgrade here when mid-drafting debates start
+> recurring.
 
 ## 1. Working Title
 
@@ -11,8 +17,8 @@ Provisional. Rename freely; do not spend more than two minutes here.
 
 ## 2. Central Question
 
-The question the piece explores, in one sentence. Not the thesis — the
-question the thesis answers.
+The question the piece explores, in one sentence — the question the
+thesis answers, asked before the thesis is settled.
 
 ## 3. Narrative Perspective
 
@@ -22,8 +28,9 @@ right one.
 
 ## 4. Opening
 
-The scene, image, or move the reader first meets. One or two sentences —
-enough to test against alternatives, not a written paragraph.
+The scene, image, or move the reader first meets. One or two sentences:
+enough to test against alternatives, too little to count as a written
+paragraph.
 
 ## 5. Core Discovery
 
@@ -52,8 +59,8 @@ drafting.
 ## Counter-Premise
 
 The strongest serious case against the chosen angle, in one honest
-sentence — a working counterweight, not a saboteur. The piece must be
-able to address or absorb it before the contract locks.
+sentence — a working counterweight the piece must be able to address or
+absorb before the contract locks.
 
 - Counter-premise:
 - How the piece meets it:

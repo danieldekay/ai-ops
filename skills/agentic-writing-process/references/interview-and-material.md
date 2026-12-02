@@ -22,34 +22,32 @@ Prompts that work when the author says "I don't have a real idea yet":
 
 ### Typed Sparks
 
-When logging a raw fragment, tag it with the kind of energy it carries, so
-later modes can reach for the right raw material instead of re-reading
-everything:
-
-| Spark type | Marks a fragment that... | Example tag |
-| --- | --- | --- |
-| `image` | Carries a vivid picture worth anchoring a scene on | `image — the ladder nobody reclaimed at closing time` |
-| `what-if` | Poses an untested scenario or counterfactual | `what-if — the venue had charged double` |
-| `character` | Centers a person worth following | `character — the organizer who stopped answering mail` |
-| `setting` | Places the piece somewhere concrete | `setting — the depot between the last bus and the first` |
-| `feeling` | Names an emotion or ambivalence worth honoring | `feeling — pride with a bruise on it` |
-| `contradiction` | Holds two claims that cannot both stand | `contradiction — success that felt like loss` |
-
-A fragment may carry two tags; record the dominant one. Typed sparks are
-capture metadata, not classification homework — one tag at logging time,
-freely revised later.
+The Mode 03 inventory below is the skill's one canonical material
+taxonomy; spark logging needs no second one. At capture time, tag each
+fragment with the inventory type it most likely is — `observation`,
+`anecdote`, `hypothesis`, `contradiction`, and so on (full list in Mode
+03). For material too raw to classify, six capture-only aliases are
+available: `image` (a vivid picture worth anchoring a scene on),
+`what-if` (an untested scenario), `character` (a person worth
+following), `setting` (a concrete place), `feeling` (an emotion or
+ambivalence worth honoring), and `contradiction` (which is also the
+canonical type of the same name). Aliases graduate into full inventory
+types during Mode 03. One tag at logging time, freely revised later;
+sparks are capture scaffolding, and the tag itself stays backstage —
+never author-facing vocabulary.
 
 ## Mode 02: Interview
 
 A qualitative writing interview. The author talks; the AI questions. The
-goal is to excavate what the author actually knows, noticed, and suspects —
-not to elicit material for a predetermined piece.
+goal is to excavate what the author actually knows, noticed, and suspects
+— the interview exists to find the author's material, never to elicit
+support for a predetermined piece.
 
 ### The 14 Interview Question Categories
 
 | Category | Purpose | Domain-neutral example |
 | --- | --- | --- |
-| Observational | Surface what the author actually noticed, not conclusions | "What did you see at the night market that you haven't stopped thinking about?" |
+| Observational | Surface what the author actually noticed, ahead of any conclusions | "What did you see at the night market that you haven't stopped thinking about?" |
 | Episodic | Get concrete specific events instead of generalities | "Walk me through the exact evening the exhibition almost fell apart." |
 | Sensory | Anchor scenes in perception; unlock memory | "What did the print workshop smell like before the first students arrived?" |
 | Comparative | Locate the pattern across contexts | "Where else have you seen newcomers change a group's character?" |
@@ -79,19 +77,16 @@ not to elicit material for a predetermined piece.
 - Follow promising tangents even when they leave the stated topic.
 - Accept messy inputs without cleaning them: fragments, bullet lists, voice
   transcripts, anecdotes, links, photos. Log them with provenance.
-- Stop when the material is rich — when new answers mostly repeat known
-  content — not when a question count is reached.
+- Stop when the material is rich, meaning new answers mostly repeat known
+  content; never stop at a question count.
 
-### Per-Answer Capture Checkpoint & Two-Tier Discipline
+### Capture answers as you go
 
-**Tier 1 — per-answer disk checkpoint (cheap, immediate):** append every
-answer to the workspace file right after receiving it — one answer, one
-write. Never batch answers in memory for later logging, and never rely on
-a self-counted cadence ("every three turns"). Preserve the author's key
-phrasing verbatim, and append any open flags (missing fact, vague claim,
-promising tangent) inline where the answer raised them. The workspace must
-hold everything the author said up to the last answer received, so an
-unexpectedly interrupted session loses nothing.
+**Tier 1 — per-answer disk checkpoint (cheap, immediate):** as defined in
+the Capture & Interview Guardrails in `SKILL.md`: append every answer to
+the workspace right after receiving it, one answer one write, author's
+key phrasing verbatim, open flags (missing fact, vague claim, promising
+tangent) noted inline where the answer raised them.
 
 **Tier 2 — knowledge-base promotion at session close (heavier,
 explicit):** only at session end, or at an author-requested checkpoint,
@@ -109,7 +104,7 @@ author watching.
 - No constant summaries. Do not summarize after every answer; summarize
   only at checkpoints the author requests or when a phase ends.
 - No sycophantic praise. "What a great insight" is wasted breath. Progress
-  is shown by better questions, not compliments.
+  shows up as better questions; compliments contribute nothing.
 - **No starter sentences.** During Capture, Interview, or Coaching, never
   offer "example sentences to get you started" or draft opening hooks. A
   starter sentence is premature prose wearing the costume of help — it
@@ -153,9 +148,14 @@ summarized, never praised, and never drafted.
 ## Mode 03: Discovery & Explore
 
 Convert interview material into a structured inventory. The inventory is
-raw material, not decisions: nothing is committed to the piece yet.
+raw material only; nothing is committed to the piece yet.
 
-### The 12 Material Inventory Types
+### The 12 Material Inventory Types (canonical material taxonomy)
+
+This is the one list the whole skill uses to classify material; Mode 01
+spark tags and the story-side elements in
+`references/storytelling-and-architecture.md` point here instead of
+duplicating it.
 
 | Type | Definition | Domain-neutral example |
 | --- | --- | --- |
@@ -201,8 +201,8 @@ Every inventory item carries exactly one origin tag:
 [author-memory]       Author recalls living through this
 [external-source]     Published or verifiable external material
 [hearsay]             Someone told the author; unverified
-[author-hypothesis]   Author's interpretive claim, not yet tested
-[ai-suggestion]       AI-proposed idea, not yet endorsed
+[author-hypothesis]   Author's interpretive claim, awaiting testing
+[ai-suggestion]       AI-proposed idea, awaiting endorsement
 [author-endorsed]     AI suggestion the author has explicitly adopted
 ```
 
@@ -221,5 +221,5 @@ Rules:
   (or when the author chooses), items that transcend the single article —
   recurring observations, validated hypotheses, named tensions — may be
   promoted into the persistent knowledge base / wiki / knowledge graph,
-  keeping their provenance tags. Promotion is an author decision, not an
-  automatic archival step.
+  keeping their provenance tags. Promotion is always an author decision,
+  never an automatic archival step.

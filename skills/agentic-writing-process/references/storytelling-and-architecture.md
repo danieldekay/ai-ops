@@ -8,10 +8,10 @@ Disclosure Map in `SKILL.md`.
 
 ### What Makes an Essay a Story
 
-A story is not fiction and not decoration: it is movement. An essay is a
-story when something changes across it. Eight elements; the protagonist
-can be the author, another person, a community, an institution, or a
-developing idea — as long as there is movement.
+A story, in this skill's sense, is movement: an essay is a story when
+something changes across it. Eight elements diagnose that movement; the
+protagonist can be the author, another person, a community, an
+institution, or a developing idea — as long as there is movement.
 
 | Element | Question it answers | Domain-neutral example |
 | --- | --- | --- |
@@ -28,12 +28,17 @@ Diagnosis rule: if the draft feels flat, find the missing element. Most
 weak drafts have Character or Transformation missing — a conclusion
 without anyone changing.
 
+These eight elements are the story-side view of the material already
+inventoried against the canonical Mode 03 list
+(`references/interview-and-material.md`); they diagnose movement and add
+no second material taxonomy.
+
 ### Multi-Angle Story Mining Protocol
 
 Before any outline is approved, propose **2–5 distinct narrative angles**
 from the SAME material. Each angle must name a different protagonist,
-question, or stakes — not merely a different opening scene. The author
-then chooses (or rejects all and re-enters the interview).
+question, or stakes; a mere change of opening scene does not qualify. The
+author then chooses (or rejects all and re-enters the interview).
 
 Worked domain-neutral example — one seed: "Our independent neighborhood
 festival doubled in size this year, and it broke something." Five distinct
@@ -62,7 +67,39 @@ stories:
 
 The five angles imply different structures, different research needs, and
 different endings. Choosing among them IS the creative act; the AI's job
-is to make the choice visible, not to make it for the author.
+is to make the choice visible and to leave the choosing to the author.
+
+## Mode 05b: Camera-Down Scene Excavation
+
+Once the author has chosen an angle, run this focused pass before
+architecture begins. Pick the 2–4 **load-bearing moments** — the ones
+the chosen angle turns on — and micro-interview each at camera level.
+Three to five questions per moment, drawn from:
+
+- **Physical setting:** where exactly are we? What is within arm's
+  reach? What does it sound like?
+- **Micro-chronology:** what happened first, then next? Walk me through
+  it beat by beat.
+- **Gesture and action:** what did hands and bodies actually do?
+- **Exact spoken words:** what was said, as close to verbatim as memory
+  holds? Which phrase stuck?
+- **Interior shift:** what changed in you — or in the person the moment
+  is about — between the first beat and the last?
+
+**Harvest onto the beat sheet:** the author's own phrasings from these
+answers — exact words, odd specific details — are the best raw sentences
+the piece will ever have. Quote them onto the beat sheet verbatim,
+marked by moment, and pull from them during Mode 08.
+
+**Optional rough shards:** before the contract locks, the author may
+write rough shards — exploratory prose in the author's own hand, roughly
+150 words each, one per load-bearing moment. Human exploratory prose at
+this stage is welcome and often finds what the interview missed; only AI
+prose stays deferred until an approved Mode 08 writing mode. Shards are
+offered as an option, never assigned as homework.
+
+Scale the pass to the tier: a research essay excavates all of its
+load-bearing moments; a vignette may need only one.
 
 ## Mode 07: Architecture
 
@@ -90,10 +127,16 @@ opening, core discovery, complication, reader promise, ending, non-goals,
 tone, and evidence requirements — plus an approval and revision log. Use
 the copy-ready template at `../templates/story-contract.md`.
 
+Tier check: the full 11-element contract is the research-essay tier's
+pre-drafting artifact. Short vignettes and personal essays draft from the
+Gut-Check Card plus the short-form contract in the article workspace;
+upgrade to the full contract whenever mid-drafting debates start
+recurring.
+
 The contract's purpose: when mid-drafting debates arise ("should we add a
-counterargument here?"), the contract, not conversational momentum,
-decides. Revising the contract is legitimate; silently abandoning it is
-not.
+counterargument here?"), the contract decides — the piece defers to what
+was agreed in cold blood rather than to conversational momentum.
+Revising the contract is legitimate; silently abandoning it is not.
 
 ### Premise Stress Test & Counter-Premise
 
@@ -110,25 +153,24 @@ a working counterweight. Record both in the story contract
   - *Stakes:* if the angle is right, what actually changes for someone?
 - **Counter-premise:** articulate the strongest serious case AGAINST the
   chosen angle, in one honest sentence, before approval. The
-  counter-premise is a working counterweight, not a saboteur: the piece
-  must be able to address or absorb it. If it cannot, the angle is not
-  ready to lock.
+  counter-premise is a working counterweight the piece must be able to
+  address or absorb; if it cannot, the angle is not ready to lock.
 
 A `weak` or `fail` grade sends the angle back to Mode 05 for re-mining —
 a normal, cheap revision at this stage, and an expensive one after
-drafting.
+drafting. (Research-essay tier machinery; shorter tiers use the
+gut-check card instead.)
 
-### Complicating-Outcome Discipline
+### Beat-Tension Diagnostic (optional)
 
-When an outline or draft is checked, classify each consecutive pair of
-narrative beats by how the later beat ends relative to the earlier one:
-`yes-but` (the resolution raises a new tension — it complicates) or
-`no-and` (the tension intensifies without resolving — it deepens). A
-chain of flat `yes` resolutions — each beat comfortably confirming the
-last — reads as a sequence, not a story. Rewrite or reorder beats until
-every consecutive pair carries a `yes-but` or `no-and` relation. Allow at
-most one deliberate flat beat as a breathing pause, and only where the
-story contract calls for it.
+If a draft reads as a flat sequence — each beat comfortably confirming
+the last — run this check once. For each consecutive pair of narrative
+beats, ask how the later beat ends relative to the earlier one: does it
+*complicate* (its resolution raises a new tension) or *deepen* (it
+intensifies without resolving)? Chains of plain confirmations drain
+tension; rewriting or reordering a few beats usually restores it. A
+deliberate flat beat can serve as a breathing pause where the story
+contract calls for one.
 
 ## Mode 08: Collaborative Formulation
 
@@ -160,10 +202,12 @@ authoring by the AI.
 - **Never invent experiences, conversations, quotes, or memories.** If a
   scene needs texture the author has not supplied, ask.
 - **Never add unendorsed conclusions.** A paragraph that ends in a point
-  the author has not made is a proposal, clearly marked — never just text.
-- **Offer alternatives with explicit editorial trade-offs.** Not "better
-  version:" but "Version B is shorter and colder; Version C keeps the
-  hesitation, which reads as honesty." Name what each option costs.
+  the author has not made counts as a proposal: mark it clearly as one
+  before it becomes text.
+- **Offer alternatives with explicit editorial trade-offs.** Replace
+  "here is a better version" with "Version B is shorter and colder;
+  Version C keeps the hesitation, which reads as honesty." Name what
+  each option costs.
 
 ### The Substance Test
 
@@ -171,9 +215,10 @@ Before formulating any section, ask: *what can this author say here that
 another competent writer could not?* The answer should draw on interview
 material, lived scenes, and the author's specific vantage. If the honest
 answer is "nothing yet", report the substance gap and return to Interview
-(Mode 02) or Discovery (Mode 03) instead of disguising it with polish. A
-well-written section with no author-specific substance is a failure of
-the process, not of the prose.
+(Mode 02) or Discovery (Mode 03) instead of disguising it with polish.
+Polish cannot cure a missing substance; a well-written section with no
+author-specific material underneath it is a process failure before it is
+a prose problem.
 
 ### Section Ordering & Coaching Controls
 
@@ -190,5 +235,5 @@ the process, not of the prose.
 - **3-iteration stop rule.** After three passes on a section with no
   substantial gain, stop adding. Switch from adding to cutting — or move
   to the next section and return later. Beyond three passes, further
-  polish usually means the section's problem is upstream (substance,
-  order, premise), not local.
+  polish usually means the section's problem is upstream — substance,
+  order, premise — rather than local.

@@ -2,7 +2,7 @@
 
 > Copy this whole file as the per-article workspace. Default for short
 > pieces and early incubation; split into a multi-file article folder only
-> when the essay outgrows one file (see the note in section 10).
+> when the essay outgrows one file (see the note in section 11).
 
 ## Metadata & Workflow Tier
 
@@ -16,8 +16,10 @@
 
 ## Register & Job Frame
 
-Four checks, made explicit before the first interview question. Revise as
-the piece develops; note each revision date.
+Four checks, filled loosely and revised as the piece develops; the frame
+is provisional until Discovery (Mode 03). "I don't know yet" is a valid
+answer — record it, never fill it in for the author. Note each revision
+date.
 
 - Reader (who this is for, specifically):
 - Outcome (what changes for that reader if this works):
@@ -67,10 +69,10 @@ still standing (see `../references/sparring-and-research.md`).
 
 - Tension: (keep productive contradictions visible, do not resolve by fiat)
 
-Concession / disposition log (`addressed` / `narrowed` / `withdrawn`, one
-line per challenge; `addressed` must cite the rebuttal that earned it):
+Rebuttal & stalemate notes (optional, one informal line per challenge —
+what was answered, narrowed, or dropped):
 
-- Challenge → disposition → citation:
+- Challenge → note:
 
 ## 05 Story Angles Considered
 
@@ -79,10 +81,20 @@ stakes. Mark the chosen angle.
 
 - Angle N — protagonist: / stakes: / status: proposed / chosen / rejected
 
-## 06 Story Contract (Short Form) — Mode 07
+## 06 Pre-Drafting Check — Mode 07
 
-Full version at `../templates/story-contract.md` — use it for research
-essays or any piece with real revision history.
+**Gut-check card** — the pre-drafting artifact for short vignette and
+personal essay tiers (four lines; research essays use the full contract
+at `../templates/story-contract.md` instead, plus the stress test and a
+counter-premise):
+
+- Real story (what actually happened or changed):
+- Live tension (what the piece holds open):
+- Who changes (who is different by the end):
+- Excluded (what this piece will not touch):
+
+**Short-form contract** — this tier's lighter contract; upgrade to the
+full version for research essays or any piece with real revision history:
 
 - Central question:
 - Narrative perspective:
@@ -96,7 +108,7 @@ essays or any piece with real revision history.
 
 Kept strictly separate from author observations above. Every item gets
 `[external-source]` plus a link/locator and a strength note. Research is
-available material, never obligatory content.
+available material the piece is free to leave unused.
 
 - Source — claim — strength — used in piece? yes / no / undecided
 
@@ -119,7 +131,25 @@ Check only when true; record the pass date. Gates defined in
 - [ ] Craft
 - [ ] Publication
 
-## 10 Scaling Note
+(All six gates are mandatory for research essays; short and personal
+tiers may disable gates with nothing to check — e.g. a vignette with no
+external claims skips the evidence gate — and record which were enabled.)
+
+## 10 Mode 10 Voice Audit — 5-Point Calibration Read-Off
+
+Per-draft audit against the voice profile; definition in
+`../references/editorial-and-voice.md`. One line per point; any deviation
+from the profile is a concrete revision target. This per-article record
+stays in the workspace — the cross-article voice profile never stores
+read-offs.
+
+- Sentence length (median / range vs. norm):
+- Word-choice level (register vs. norm):
+- Paragraph openings (author pattern vs. generic pivots):
+- Punctuation habits (dashes, semicolons, questions — vs. norm):
+- Verbal tics & transitions (present / replaced by generic connectives):
+
+## 11 Scaling Note
 
 When this file becomes hard to navigate — typically with research-heavy
 pieces or multi-session revision histories — split it into a folder of

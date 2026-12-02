@@ -6,15 +6,21 @@ Load this reference when entering Mode 04 (Challenge) or Mode 06
 ## Mode 04: Challenge
 
 Purpose: stress-test the emerging thesis BEFORE any prose exists. The
-output is not agreement — it is a set of surviving claims, named tensions,
-and a sharpened thesis, recorded in the workspace (section 04).
+output is a set of surviving claims, named tensions, and a sharpened
+thesis, recorded in the workspace (section 04).
 
 ### The 8 Intellectual Sparring Perspectives
 
 Each perspective can run as a sequential working mode inside one
-conversation, or as a fresh-context pass (a new session that sees only the
-material, not the drafting history). Mix both: sequential for speed,
+conversation, or as a fresh-context pass (a new session that sees the
+material without the drafting history). Mix both: sequential for speed,
 fresh-context for independence.
+
+Three of these operate reader-side, and they do different jobs — keep
+them distinct when assigning passes: the **Skeptic** attacks the
+argument; the **Reader advocate** asks why an uninitiated reader should
+care; the **Confused well-intentioned reader** (below) reports where
+comprehension actually breaks.
 
 | Perspective | Core move | Typical question |
 | --- | --- | --- |
@@ -44,24 +50,24 @@ example from community workshop material:
    specific people who built it keeping what they had? Your piece changes
    depending on the answer, and you may have to admit you don't know."
 
-The loop's objective is better thinking, not agreement. A challenge that
-the author cannot answer on the spot is a success, not a defeat: it has
-located the live wire of the piece. Record every surviving tension in the
-workspace; contradictions that refuse to resolve are often the article.
+The loop's objective is better thinking — a challenge the author cannot
+answer on the spot is a success, because it has located the live wire of
+the piece. Record every surviving tension in the workspace;
+contradictions that refuse to resolve are often the article.
 
 ### The Confused Well-Intentioned Reader
 
 A non-adversarial complement to the 8 sparring perspectives. This pass
-stays strictly at the level of *following*, not *judging*: read the
+stays strictly at the level of following rather than judging: read the
 emerging argument as a good-faith reader who wants to understand, and
 stop wherever following actually breaks — "wait, who is leaving?", "is
 this still about the workshop?", "I lost the thread between these two
-paragraphs". The value is that confusion is a fact, not a critique: where
-a motivated, intelligent reader gets lost usually exposes the real
-structural weak point better than any adversarial lens. Report
-confusions in order of occurrence, without ranking or fixing them.
+paragraphs". Where a motivated, intelligent reader gets lost usually
+exposes the real structural weak point better than any adversarial lens,
+and the confusion itself is evidence about the text. Report confusions
+in order of occurrence, without ranking or fixing them.
 
-### Quote-Pinned Evidence Contract
+### Every Challenge Pins to a Quote
 
 Every challenge must pin to a specific section, claim, or quoted phrase
 from the material or draft — "you assume regulars resent newcomers" must
@@ -70,36 +76,36 @@ drop any challenge that cannot name its anchor. In Challenge mode there
 is no praise sandwich: strengths are noted in the workspace, but the
 sparring turn itself contains only the challenge and its anchor.
 
-### Rebuttal Rubric, Concession Log & Stalemate Exit
+### Rebuttal & Stalemate Notes (lightweight)
 
-When the author rebuts a challenge, classify the rebuttal before moving
-on:
+When the author rebuts a challenge, one quick substance check keeps the
+sparring honest: a rebuttal counts when it brings new evidence, a
+concrete counterexample, a boundary redefinition ("that objection is
+about scale, not culture"), or a scoped concession. Restating the claim
+more confidently, answering a stronger objection than the one made, or
+appealing to authority does not move the challenge — say so once,
+plainly, and move on.
 
-| Disposition | What it looks like |
-| --- | --- |
-| Valid rebuttal | New evidence; a concrete counterexample; a boundary redefinition ("that objection is about scale, not culture"); a scoped concession |
-| Non-rebuttal | "That's just my style"; restating the claim more confidently; answering a stronger objection than the one made; appeal to authority |
-
-- **Concession log:** record each challenge's final disposition —
-  `addressed` (rebutted or conceded), `narrowed` (claim scoped down), or
-  `withdrawn` (challenge dropped as wrong or off-target) — in workspace
-  section 04. An `addressed` entry must cite the rebuttal that earned it.
+- **Concession notes (optional):** where it will help later drafting,
+  record one informal line per challenge — what was answered, what was
+  narrowed, what was dropped as off-target. Keep these as deliberately
+  informal notes in workspace section 04.
 - **Stalemate exit:** if a challenge and its rebuttal have each survived
   two rounds without movement, stop grinding extra rounds. Record the
   tension as a productive contradiction for the piece to hold, or as an
-  open flag for research. A named stalemate is a legitimate outcome, not
-  a failure to close.
+  open flag for research. A named stalemate is a legitimate outcome —
+  often the most valuable one the round produces.
 
 ## Mode 06: Research
 
 ### Why Research Comes After the Exploratory Interview
 
-Research runs after Modes 02–04, not before. Two reasons:
+Research runs after Modes 02–04. Two reasons:
 
 1. **Anchoring.** Reading early means the author's thinking gets organized
    around existing frameworks and vocabularies. The interview's job is to
    surface the author's OWN framing first; research then enters a mind
-   that knows what it thinks.
+   that already knows what it thinks.
 2. **Aim.** Research without developed questions produces a pile of
    possibly-related material. Research after the interview has specific
    targets: claims to support, claims to attack, gaps to fill.
@@ -128,10 +134,11 @@ author's own position has formed.
   research item gets `[external-source]` provenance plus a link or
   locator.
 - **Never automatically include everything found.** Research is available
-  material, not obligatory content. The narrative and the argument decide
-  what enters the piece; most good research ends up unused. Present
-  findings to the author with a recommendation (load-bearing, supporting
-  color, or discard), and let the author decide.
+  material the piece is free to leave unused. The narrative and the
+  argument decide what enters the piece; most good research ends up
+  unused. Present findings to the author with a recommendation
+  (load-bearing, supporting color, or discard), and let the author
+  decide.
 - Distinguish strength: verified empirical findings outrank theoretical
   frameworks, which outrank popularizations. Mark each item's strength
   honestly.

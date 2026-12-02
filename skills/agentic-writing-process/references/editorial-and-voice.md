@@ -12,15 +12,15 @@ reviewer who has watched the piece grow inherits its justifications and
 cannot see what a stranger sees. Practical form:
 
 - The review prompt contains the manuscript, the story contract, and
-  nothing else — not the interview, not the sparring history, not the
-  author's explanations of intent.
+  nothing else: no interview, no sparring history, no author's
+  explanations of intent.
 - **Feedback BEFORE any automatic rewriting.** Collect all review output
   first, present it to the author, and only then revise, in controlled
   passes. This ordering is what prevents multiple successive edits from
   destroying the voice: each rewriting pass runs on a fresh read plus
   explicit instructions, never on a chain of unexamined auto-edits.
 - Multiple roles may review the same manuscript; their findings are
-  reconciled by the author, not averaged by the AI.
+  reconciled by the author, and the AI never averages them.
 
 ### Fresh-Context Reader Testing & Blind Stake-Stripped Panel
 
@@ -64,17 +64,22 @@ research essay typically uses most of them across its passes.
 | Compression editor | Cut 10–30% without losing meaning | Long drafts; revision passes |
 | Series editor | Fit with the author's larger body of work and recurring themes | Multi-piece projects; publication stage |
 
-### Falsifiable Lens Declaration
+The **Skeptical reader** above is the Challenge-mode Skeptic run again,
+fresh-context, on the finished draft — same attack-the-overreach job,
+now aimed at prose instead of premises.
 
-Before critiquing, declare for each lens applied this pass whether it is
-`Applied`, `Re-scoped` (applied with a narrowed mandate — e.g. line
-editing only the opening), or `Set aside` (deliberately not applied this
-pass). The declaration is falsifiable: a later reader can check whether
-the critique actually reflects the declared scope. It exists so that
-deliberate stylistic or genre choices are not mechanically penalized — a
-fragmentary structure chosen in the story contract is not a "structural
-weakness" once the lens doing the judging is declared and its scope
-recorded.
+### Lens Scope (optional aid)
+
+Before critiquing, a reviewer may declare for each lens applied this
+pass whether it is `Applied`, `Re-scoped` (applied with a narrowed
+mandate — e.g. line editing only the opening), or `Set aside`
+(deliberately not applied this pass). This is a light coordination aid,
+never required procedure. It exists so that deliberate stylistic or
+genre choices are not mechanically penalized: a fragmentary structure
+chosen in the story contract reads as intended once the lens doing the
+judging and its scope are on record. Any reader can check a declared
+scope against the critique it produced; an undeclared scope is simply
+one more reason to weight that reviewer's findings lightly.
 
 ### Ordered Repair Hierarchy & Testable Diagnoses
 
@@ -113,7 +118,7 @@ bans on adverbs, dashes, or passive voice. Calibrated tests:
 - **Narrator-from-a-distance:** flag detached summary ("over the
   following months, things changed") in passages that need concrete
   presence. Test whether the passage has a camera position and a moment
-  in time; if not, mark it for grounding, not paraphrase.
+  in time; if not, flag the passage for grounding instead of paraphrase.
 
 ### Flag Anatomy, Habits Over Sins & Per-Passage Verdicts
 
@@ -143,6 +148,12 @@ bans on adverbs, dashes, or passive voice. Calibrated tests:
 A piece may only leave Mode 09 when every enabled gate passes. Record the
 check in the workspace (section 09).
 
+Tiers gate the gates: all six are mandatory for research essays. Short
+vignettes and personal essays may disable gates with nothing to check —
+a vignette with no external claims has no evidence gate to run — and
+record which gates were enabled. Voice, narrative, and craft gates apply
+at every tier.
+
 - [ ] **Intellectual gate:** the piece is about its strongest idea, not
       the idea the author arrived with; the thesis has survived Mode 04
       challenge in recognizable form.
@@ -167,7 +178,7 @@ check in the workspace (section 09).
 | --- | --- | --- |
 | Intellectual voice | How the author thinks: what they find interesting, how far they follow an idea | Starts essays with an irritation; distrusts neat conclusions |
 | Linguistic voice | Sentence rhythm, vocabulary, register, humor, punctuation habits | Short punchy declaratives; a weakness for one unusual metaphor family |
-| Observational voice | What the author notices and chooses to record | Notices infrastructure and small human logistics, not grand abstractions |
+| Observational voice | What the author notices and chooses to record | Notices infrastructure and small human logistics; grand abstractions rarely register |
 | Editorial voice | What the author cuts, hedges, or refuses to claim | Prefers admitting uncertainty to false confidence; kills all adverbs |
 
 ### Living Voice Profile Discipline
@@ -183,10 +194,11 @@ persistent, reusable memory of the author's voice in the knowledge base.
   (too academic, too cautious, too sentimental, too generic, artificial,
   wrong rhythm).
 - **Never treat unapproved AI drafts as voice exemplars.** Text the author
-  did not accept says nothing about the voice — and text they did accept
-  after heavy editing says something about the editing, not the AI.
-- Update the profile at the end of every Mode 10 pass; it is a living
-  document, versioned by date, not a one-time extraction.
+  did not accept says nothing about the voice — and text they accepted
+  after heavy editing tells you about their editing, with the AI's
+  contribution unproven.
+- Update the profile at the end of every Mode 10 pass; it stays a living
+  document, versioned by date, throughout the working relationship.
 
 ### Additive Voice Moves
 
@@ -201,9 +213,10 @@ what the prose does, not only from what it avoids:
   length, is the generic tell.
 - **Honest mixed feelings:** where the author holds two reactions at
   once, keep both visible instead of resolving to a tidy single note.
-- **Earned first person:** use "I" where the author actually did,
-  decided, or felt something — not as decoration. Every first-person
-  claim must trace to material with provenance.
+- **Earned first person:** use "I" only where the author actually did,
+  decided, or felt something. Every first-person claim must trace to
+  material with provenance; a decorative "I" has no provenance and is
+  cut.
 - **Concrete specifics:** one sensory or emotional detail where a
   category word would do — "the registration desk smelled of warm
   lamination" beats "the venue was professional".
@@ -212,7 +225,10 @@ what the prose does, not only from what it avoids:
 
 Read a draft section against the voice profile and record five
 observations, one per point. Any point that deviates from the profile is
-a concrete revision target — not a vibe, a fixable item.
+a concrete, fixable revision target. This is a per-article Mode 10
+audit: record the results in the article workspace (section 10 of the
+template). The cross-article voice profile never stores read-offs — the
+two stores stay distinct.
 
 1. **Sentence length:** median and range vs. the author's norm.
 2. **Word-choice level:** register and vocabulary vs. the author's norm
@@ -239,7 +255,7 @@ Run before publication. Each item is a kill condition:
       them.
 - [ ] **No repetitive contrasts:** not every paragraph needs an
       "in reality" or "the truth is" pivot.
-- [ ] **No artificial punchlines:** end sections on meaning, not on
+- [ ] **No artificial punchlines:** end sections on meaning rather than
       manufactured zingers.
 - [ ] **No generic AI phrasing:** ban filler like "in today's fast-paced
       world", "delve into", "it's important to note", "a testament to".
@@ -251,6 +267,6 @@ Run before publication. Each item is a kill condition:
 Before final delivery, run one explicit pass that asks — and answers, in
 writing, in the workspace: **"What still sounds generic or obviously
 AI-generated?"** List the concrete passages (phrasings, pivots, endings),
-then revise each named item. The audit is not done when the list feels
-short; it is done when every listed item has been either revised or
-consciously accepted by the author.
+then revise each named item. The audit is finished only when every
+listed item has been either revised or consciously accepted by the
+author.

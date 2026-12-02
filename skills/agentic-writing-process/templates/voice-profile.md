@@ -5,6 +5,12 @@
 > genuinely self-written texts and real editorial decisions. Never treat
 > unapproved AI drafts as voice exemplars. Update after every Mode 10 pass;
 > version by date.
+>
+> This profile is the cross-article store only: durable voice dimensions,
+> anchor samples, accepted/rejected formulations, and recurring
+> preferences. Per-article audits (the Mode 10 5-point calibration
+> read-off) live in the article workspace; the two stores are never
+> blurred.
 
 - Author:
 - Profile version / date:
@@ -44,17 +50,6 @@ What the author cuts, hedges, or refuses to claim.
 - Hedging rules (when uncertainty is honest, when it is weakness):
 - Structural preferences (openings, endings, section length):
 
-### 5-Point Calibration Read-Off
-
-Recorded at every Mode 10 pass: the current draft compared against this
-profile, point by point. Any deviation is a concrete revision target.
-
-- Sentence length (median / range / deviation from norm):
-- Word-choice level (register shift, if any):
-- Paragraph openings (author pattern vs. generic topic pivots):
-- Punctuation habits (dashes, semicolons, questions — vs. norm):
-- Verbal tics & transitions (present / replaced by generic connectives):
-
 ## Self-Written Anchor Samples
 
 Genuinely self-written excerpts that define the voice. Quote a few
@@ -79,20 +74,8 @@ sharp boundary of the voice. Log the exact reason.
 ## Recurring Editorial Preferences
 
 Cross-piece patterns in the author's accept/reject decisions. Update this
-list whenever a new decision contradicts it.
+list whenever a new decision contradicts it. Include which building moves
+(see Additive Voice Moves in `../references/editorial-and-voice.md`) this
+author endorses.
 
 - Preference N:
-
-## Additive Voice Moves Checklist
-
-Positive moves this author endorses — the profile records not only bans,
-but which building moves to reach for:
-
-- [ ] Genuine stance (actual opinion appears where neutral would be
-      generic):
-- [ ] Rhythm variation (dominant sentence length deliberately broken at
-      least once per section):
-- [ ] Honest mixed feelings (two reactions held visibly, not resolved):
-- [ ] Earned first person ("I" only where the author acted, decided, or
-      felt):
-- [ ] Concrete specifics (sensory/emotional detail over category words):

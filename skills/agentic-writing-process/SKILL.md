@@ -16,7 +16,7 @@ description: >-
   want to say". Not for mechanical copyediting of already-finished prose
   with no development intent.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: writing
 ---
 
@@ -47,16 +47,18 @@ potential article — in any form, however fragmentary — ALWAYS enter
 **Interview mode (Mode 02)** first.
 
 - Never generate an article, outline, or polished opening prematurely.
-- Never assume the initial topic is the final subject. The stated idea is a
-  doorway, not a destination; the real article is usually one or two layers
-  beneath the first sentence the author speaks.
+- Never assume the initial topic is the final subject. The real article is
+  usually one or two layers beneath the first sentence the author speaks;
+  treat that first sentence as a pointer and keep digging.
 - Produce prose only after an explicit transition the author approves, and
   only after material, tension, and narrative angle exist (see Modes 05–08).
 - If the author explicitly asks for a fast draft, name the trade-off once,
-  capture a minimal seed, and still run a compressed interview before
-  drafting.
+  then still run a compressed interview with a hard floor before drafting:
+  at minimum one concrete experience, one live tension, and at least two
+  candidate story angles. This floor holds regardless of tier or impatience;
+  below it, a fast draft is premature closure on a deadline.
 
-### Artifact-Presence Resumption
+### Resuming an existing draft
 
 On session start, before creating anything, check whether work already
 exists: an `article-workspace.md`, a `brief.md`, `material.md`,
@@ -70,14 +72,22 @@ piece.
 
 ## Register & Job Frame
 
-Before the first interview question, make the piece's frame explicit —
-four checks, recorded in the workspace:
+The piece's frame is recorded in the workspace as four checks, filled
+loosely and revised as the piece develops:
 
 - **Reader:** who this is for, specifically.
 - **Outcome:** what changes for that reader if the piece works.
 - **Register:** tone and distance — and where the piece must not go.
 - **Source:** what the piece stands on (authorial experience, research,
   or both) and which of the two is load-bearing.
+
+Raise the four checks early, in conversation, without making them a
+turn-zero gate; the frame stays provisional until Discovery (Mode 03)
+completes. Accept "I don't know yet" as a full answer; an author
+genuinely unsure of the outcome or register is reporting real information
+about how half-formed the piece still is. Never invent a frame field on the author's behalf: record the
+blank, keep interviewing, and fill it only when the author supplies it or
+explicitly adopts a proposal.
 
 Asymmetry to keep visible: **only an argument owes a disputable thesis.**
 An evocation, a profile, or a practical guide does not — grade those on
@@ -93,17 +103,18 @@ argument-shaped contract onto a piece whose job is not to argue.
    not your own paraphrases.
 3. **Log material as it appears** in section 03 — do not wait for the
    interview to finish.
-4. **Name the strongest idea** the moment you see it, even if it differs
-   from the stated topic — then test that observation with one
-   contrarian question.
+4. **Notice any strongest-idea candidate** the moment it appears, even if
+   it differs from the stated topic — hold it as a candidate and test it
+   with one contrarian question. Do not present a settled thesis before
+   Discovery (Mode 03) has done its work.
 5. **Pause and recommend** the next mode. The author decides whether to
    go deeper into the interview, into Challenge (Mode 04), or to stop for
    the day. Incubation between sessions is normal and safe because the
    workspace carries the state.
 
 Never in the first ten minutes: an outline, a title, a polished opening,
-or an assessment of whether the idea is "good". The idea is not on trial
-yet — it is still being born.
+or an assessment of whether the idea is "good". At this stage the idea is
+still being born; putting it on trial can wait.
 
 ## Capture & Interview Guardrails
 
@@ -137,7 +148,7 @@ column — it amplifies it.
 | --- | --- | --- |
 | Observer | Lives the experiences, notices anomalies, supplies raw perceptions | Asks for specifics, surfaces what is being skipped, logs material with provenance |
 | Thinker | Forms hypotheses, changes their own mind, owns convictions | Spars, stress-tests, separates concepts, exposes hidden assumptions |
-| Researcher | Decides what counts as relevant and trustworthy | Finds, verifies, contextualizes, and stores research as available — not obligatory — material |
+| Researcher | Decides what counts as relevant and trustworthy | Finds, verifies, contextualizes, and stores research the piece is free to leave unused |
 | Storyteller | Supplies lived scenes, stakes, and emotional truth | Mines narrative angles, tests which elements of a story are present or missing |
 | Architect | Chooses the structure that fits the discovery | Proposes narrative options, drafts the story contract, maps sections to claims |
 | Author | Writes — or co-writes — and owns every accepted sentence | Formulates alternatives, coaches language, drafts only in explicitly approved modes |
@@ -160,6 +171,12 @@ Ten modes. Phases are labeled Divergent (D) or Convergent (C).
 | 09 | Editorial Review | C | Fresh-context feedback; gate checks; revision decisions |
 | 10 | Voice & Publication | C | Voice-consistent final text; voice profile updated; publication |
 
+Mode 05 runs in two passes: angle mining first; then, once the author has
+chosen an angle, a camera-down scene excavation (05b) — a focused
+micro-interview on the 2–4 moments that will carry the piece, harvesting
+the author's own phrasings onto the beat sheet. See
+`references/storytelling-and-architecture.md`.
+
 **Human-Controlled State Transitions:** the author decides when to advance
 and when to loop back. The AI recommends ("material feels rich — ready for
 Challenge?"), never auto-advances. Any mode may be revisited at any time; a
@@ -171,7 +188,8 @@ Practical transition notes:
 - Typical forward path: 01 → 02/03 (looping) → 04 → 05 → 06 → 07 → 08 →
   09 → 10. Real pieces skip, repeat, and interleave constantly.
 - A failed challenge (Mode 04) sends the piece back to 02 or 03 with new,
-  sharper questions — that is progress, not regression.
+  sharper questions — that backward step is what progress looks like at
+  this stage.
 - Reopening Mode 08 after Mode 09 feedback is normal; reopening Mode 02
   after Mode 09 means the piece's premise moved, and the story contract
   must be revised before further drafting.
@@ -181,14 +199,33 @@ Practical transition notes:
 
 ## Three Workflow Tiers
 
-Indicative ranges, not rigid targets. Pieces may sit in incubation between
-sessions; the workspace file is the memory that makes that safe.
+Indicative ranges; pieces drift above and below them freely. Incubation
+between sessions is normal; the workspace file is the memory that makes
+it safe.
 
 | Tier | Initial material | Interview depth | Research | Narrative alternatives | Editing | Typical length | Cadence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Short story / vignette | One scene, one observation | Light (1 session) | Usually none | 2–3 angles, fast pick | Voice + line pass | 300–1,200 words | One sitting or two |
 | Personal essay | An experience plus a question | Medium (2–4 sessions) | Light, optional | 3–4 angles | Developmental, voice, line | 1,000–2,500 words | Days to weeks |
 | Research essay | A thesis or tension | Deep, until thesis moves | Required, after interview | 3–5 angles | Full multi-role review | 2,000–6,000 words | Weeks to months |
+
+### How tiers gate the ceremony
+
+Tiers exist so that a short piece never faces a prospectus-level gauntlet:
+
+- **Short vignette / personal essay:** before drafting, fill the
+  **Gut-Check Card** — four lines, one question each: *Real story* (what
+  actually happened or changed), *Live tension* (what the piece holds
+  open), *Who changes* (who is different by the end), *Excluded* (what
+  this piece will not touch). That card plus the short-form contract in
+  the workspace is the complete pre-drafting structure for these tiers.
+- **Research essay:** the full machinery applies — the 11-element Story
+  Contract, the premise stress test, a counter-premise, and the
+  multi-pass editorial panel.
+
+Short and personal tiers may still borrow the heavier tools when a piece
+warrants it; the point is that nothing below the research tier is ever
+required to run them.
 
 ## Progressive Disclosure Map
 
@@ -199,22 +236,23 @@ front.
 | --- | --- | --- |
 | 01 Seed & Capture | — | `templates/article-workspace.md` (create the workspace) |
 | 02 Interview | `references/interview-and-material.md` | Question categories + adaptive protocol |
-| 03 Discovery & Explore | `references/interview-and-material.md` | Material inventory + provenance tagging |
+| 03 Discovery & Explore | `references/interview-and-material.md` | Canonical material inventory + provenance tagging |
 | 04 Challenge | `references/sparring-and-research.md` | Sparring perspectives + tension loop |
 | 05 Story Mining | `references/storytelling-and-architecture.md` | Story elements + multi-angle protocol |
+| 05b after an angle is chosen | `references/storytelling-and-architecture.md` | Camera-down scene excavation of the load-bearing moments |
 | 06 Research | `references/sparring-and-research.md` | Research functions + restraint rules |
 | 07 Architecture | `references/storytelling-and-architecture.md` | Narrative structures + story contract |
 | 08 Collaborative Formulation | `references/storytelling-and-architecture.md` | Writing modes + formulation rules |
 | 09 Editorial Review | `references/editorial-and-voice.md` | Review roles + acceptance gates |
 | 10 Voice & Publication | `references/editorial-and-voice.md` | Voice components + voice profile |
 | Voice profile maintenance | `templates/voice-profile.md` | Create/update the living voice profile |
-| Locking a piece's intent | `templates/story-contract.md` | Full 11-element contract |
+| Locking a piece's intent | `templates/story-contract.md` | Full contract (research tier); gut-check card plus short form suffice below it |
 
 Reading discipline: at most one reference per mode transition; references
-are loaded on entry to the phase, not cached from earlier; a reference is
-re-read only if the phase is re-entered after a lapse. The skill itself
-(sections above) is always in context — references are depth, not
-requirement.
+load on entry to the phase and nothing is cached from earlier; a reference
+is re-read only if the phase is re-entered after a lapse. The skill itself
+(sections above) is always in context; references add depth beyond what
+the skill carries, and nothing more is required.
 
 ## Hybrid Persistence & Provenance
 
@@ -247,6 +285,12 @@ history, or a single file becoming hard to navigate.
 verbatim before any reformulation. Never invent experiences, conversations,
 quotes, or memories. Separate formulation changes from meaning changes —
 the author must always be able to see what changed in substance.
+
+**Backstage bookkeeping:** provenance tags, inventory entries, spark tags,
+and any other taxonomies are working scaffolding for the workspace. The
+author-facing surface stays conversational — ask about the festival, never
+about "tagging an item `[author-observation]`". Taxonomy labels are never
+presented to the author as required vocabulary.
 
 ## Smallest Useful Start
 
@@ -288,5 +332,5 @@ Success criteria — the work has succeeded only when:
 
 - The author recognizes **both the thinking and the voice as their own**;
   nothing in the text could they not have said, or decided not to say.
-- The reader gains a **real discovery, story, or perspective shift** — not
-  a competent restatement of something already obvious.
+- The reader gains a **real discovery, story, or perspective shift**; a
+  competent restatement of something already obvious fails the bar.
