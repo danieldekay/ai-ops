@@ -139,7 +139,7 @@ Defaults, configurable. When a limit is hit: simplify, split, defer, change appr
 
 ## Design principles
 
-Outcome before implementation. Existing functionality before new. Simplicity before abstraction. Incremental delivery before comprehensive solutions. Evidence before confidence. Reversibility before elaborate risk mitigation. Direct communication before coordination infrastructure. Good enough before theoretically optimal. Shipping before polishing.
+Outcome before implementation. Existing functionality before new. Simplicity before abstraction. Incremental delivery before comprehensive solutions. Evidence before confidence. Reversibility before elaborate risk mitigation. Direct communication before coordination infrastructure. Good enough before theoretically optimal. Shipping before polishing. Minimalization applies to the crew itself: the operating model, procedures, and references are subject to FR-01..10 — delete unnecessary process periodically.
 
 ## Usage
 
