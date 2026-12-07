@@ -50,6 +50,7 @@ Before any dispatch, the parent must provide a concrete brief that is read from 
 - `metric`: for any count or "how many" question, the artifact that produces the evidence (file glob, workflow, command) — never a bare number.
 - `metric_excludes`: what that count does not cover. A count without an exclusion list is not evidence.
 - `owner`: who is responsible for each gate or side-effect step.
+- `absolute_paths`: every filesystem location the child needs (repos, dirs, mounts), copied verbatim from prior tool output in the PARENT session — never from parent memory or repo docs, which can carry stale spellings. Children must never hand-construct absolute paths. (2026-12-07 tmd incident: brief omitted the ansible dir; the child wrote `/Users/dekay/...` wrong-username paths — even the repo's PRODUCTION_SERVER_ACCESS.md contained the stale spelling.) The brief must demand an `ls`/`head` verification of the landed location after any path-sensitive write.
 
 Parent preflight REQUIRED:
 
