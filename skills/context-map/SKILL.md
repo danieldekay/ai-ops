@@ -1,9 +1,9 @@
 ---
 name: context-map
-description: 'Generate a map of all files relevant to a task before making changes using SymDex + LeanCTX call-graph and AST tools'
+description: 'Generate a map of all files relevant to a task before making changes using LeanCTX call-graph and AST tools (SymDex CLI as code-symbol fallback)'
 author: Daniel Kaesmayr
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: dev
 ---
 
@@ -11,26 +11,13 @@ metadata:
 
 Before implementing any changes, analyze the codebase and create a context map using **efficient tools first**.
 
-> **Repo parameter:** substitute `<alias>` below with your repository's SymDex index alias (e.g. the repo name). The MCP server prefix (`mcp_symdex-mcp_*`) may vary per harness — keep the tool family, adjust the prefix to what your environment exposes.
+> SymDex MCP is disabled in pi (`~/.pi/agent/mcp.json`); do not call `mcp_symdex-mcp_*` tools. Retrieval quality verdict 2026-09-27: lean-ctx wins for both prose and code — SymDex CLI remains only as a code-symbol fallback (see below).
 
 ## Mandatory Toolchain
 
 **DO NOT** use raw `read_file`/`grep_search` for exploration. Use these in order:
 
-### Primary: SymDex (preferred)
-
-| Step | Tool | Purpose |
-|------|------|---------|
-| 1 | `mcp_symdex-mcp_build_context_pack(repo="<alias>", query="...")` | Broad evidence bundle — symbols, routes, tests, docs |
-| 2 | `mcp_symdex-mcp_get_callers(repo="<alias>", name="symbol")` | Who calls this? |
-| 3 | `mcp_symdex-mcp_get_callees(repo="<alias>", name="symbol")` | What does this call? |
-| 4 | `mcp_symdex-mcp_get_file_outline(repo="<alias>", file="path")` | File structure without full read |
-| 5 | `mcp_symdex-mcp_search_symbols(repo="<alias>", query="name")` | Find symbol by name |
-| 6 | `mcp_symdex-mcp_semantic_search(repo="<alias>", query="intent")` | Find code by meaning |
-| 7 | `mcp_symdex-mcp_search_routes(repo="<alias>", path_contains="/api/")` | Find HTTP endpoints |
-| 8 | `mcp_symdex-mcp_get_repo_stats(repo="<alias>")` | Repo-level metrics |
-
-### Alternative: LeanCTX (when SymDex unavailable or for AST-precise reads)
+### Primary: LeanCTX
 
 | Step | Tool | Purpose |
 |------|------|---------|
@@ -47,7 +34,20 @@ Before implementing any changes, analyze the codebase and create a context map u
 | 11 | `ctx_routes` | Extract HTTP routes from web frameworks |
 | 12 | `ctx_overview task="..."` | Multi-resolution project map |
 
-### Alternative: LeanCTX CLI (when MCP unavailable)
+### Fallback: SymDex CLI (code-symbol lookup only)
+
+Only when lean-ctx cannot answer a symbol question (e.g. cross-repo symbol search outside the current workspace):
+
+```bash
+symdex search "<name>"          # find functions/classes by name across indexed repos
+symdex find "<name>"            # exact symbol lookup
+symdex callers "<fn>"           # who calls it (indexed repos)
+symdex callees "<fn>"           # what it calls
+symdex outline <file>           # symbols in one file
+symdex text "<term>"            # single-term text search (multi-word fails)
+```
+
+### LeanCTX CLI (when MCP unavailable)
 
 ```bash
 lean-ctx read <file> -m signatures    # AST signatures
@@ -59,7 +59,7 @@ lean-ctx graph impact <file>          # reverse deps
 lean-ctx health                       # code health score
 ```
 
-**Fallback**: If neither SymDex nor LeanCTX is available, use `grep_search` / `read_file` only for the specific files identified.
+**Fallback**: If lean-ctx and the SymDex CLI are both unavailable, use `grep_search` / `read_file` only for the specific files identified.
 
 ## Task
 
@@ -67,12 +67,12 @@ lean-ctx health                       # code health score
 
 ## Instructions
 
-1. **Build context pack** — `build_context_pack(repo="<alias>", query="{{task_description}}")` for broad evidence
-2. **Trace call graph** — For each primary symbol: `get_callers` + `get_callees` to find dependencies
-3. **Get file outlines** — `get_file_outline` for each affected file (not full reads)
-4. **Find tests** — `search_symbols(query="test_<feature>")` or `search_text(query="def test_")`
-5. **Find patterns** — `semantic_search(query="similar pattern")` for existing conventions
-6. **Check index freshness** — `get_index_status(repo="<alias>")` if stale, re-index with `index_folder`
+1. **Compose context** — `ctx_compose task="{{task_description}}"` for ranked files + inline symbols (broad evidence)
+2. **Trace call graph** — For each primary symbol: `ctx_callgraph action=callers` + `action=callees` to find dependencies
+3. **Get file outlines** — `ctx_read mode=map` (or `mode=signatures`) for each affected file (not full reads)
+4. **Find tests** — `ctx_search action=symbol` or regex search for `test_<feature>`
+5. **Find patterns** — `ctx_search action=semantic` for existing conventions
+6. **Check index freshness** — `lean-ctx verify-cache`; if stale, `lean-ctx index build`
 
 ## Output Format
 
@@ -87,20 +87,20 @@ lean-ctx health                       # code health score
 ### Dependencies (may need updates)
 | File | Relationship | Call Graph Evidence |
 |------|--------------|---------------------|
-| path/to/dep | imports X from modified file | `get_calees` → symbol |
+| path/to/dep | imports X from modified file | `ctx_callgraph action=callees` → symbol |
 
 ### Test Files
 | Test | Coverage | Found via |
 |------|----------|-----------|
-| path/to/test | tests affected functionality | `search_symbols` |
+| path/to/test | tests affected functionality | `ctx_search action=symbol` |
 
 ### Reference Patterns
 | File | Pattern | Found via |
 |------|---------|-----------|
-| path/to/similar | example to follow | `semantic_search` |
+| path/to/similar | example to follow | `ctx_search action=semantic` |
 
 ### Risk Assessment
-- [ ] Breaking changes to public API (check `get_callers` count)
+- [ ] Breaking changes to public API (check `ctx_callgraph action=callers` count)
 - [ ] Database migrations needed
 - [ ] Configuration changes required
 - [ ] High caller count → high blast radius
