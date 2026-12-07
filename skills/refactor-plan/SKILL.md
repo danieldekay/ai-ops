@@ -3,7 +3,7 @@ name: refactor-plan
 description: 'Plan a multi-file refactor, then execute it with lean-ctx. Use when the user asks to plan, sequence, scope, rename, move, inline, safe-delete, or safely execute a refactor — including any use of ctx_refactor, ctx_impact, or a project-wide symbol rename.'
 author: Daniel Kaesmayr
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   category: dev
 ---
 
@@ -11,26 +11,13 @@ metadata:
 
 Create a detailed plan before making any code changes using **efficient tools first**.
 
-> **Repo parameter:** substitute `<alias>` below with your repository's SymDex index alias (e.g. the repo name). The MCP server prefix (`mcp_symdex-mcp_*`) may vary per harness — keep the tool family, adjust the prefix to what your environment exposes.
+> SymDex MCP is disabled in pi (`~/.pi/agent/mcp.json`); do not call `mcp_symdex-mcp_*` tools. Retrieval quality verdict 2026-09-27: lean-ctx wins for both prose and code — SymDex CLI remains only as a code-symbol fallback (see below).
 
 ## Mandatory Toolchain
 
 **DO NOT** use raw `read_file`/`grep_search` for exploration. Use these in order:
 
-### Primary: SymDex (preferred)
-
-| Step | Tool | Purpose |
-|------|------|---------|
-| 1 | `mcp_symdex-mcp_build_context_pack(repo="<alias>", query="...")` | Broad evidence bundle |
-| 2 | `mcp_symdex-mcp_get_callers(repo="<alias>", name="symbol")` | Who calls this? |
-| 3 | `mcp_symdex-mcp_get_callees(repo="<alias>", name="symbol")` | What does this call? |
-| 4 | `mcp_symdex-mcp_get_file_outline(repo="<alias>", file="path")` | File structure without full read |
-| 5 | `mcp_symdex-mcp_search_symbols(repo="<alias>", query="name")` | Find symbol by name |
-| 6 | `mcp_symdex-mcp_semantic_search(repo="<alias>", query="intent")` | Find code by meaning |
-| 7 | `mcp_symdex-mcp_get_repo_stats(repo="<alias>")` | Repo-level metrics |
-| 8 | `mcp_symdex-mcp_find_circular_deps(repo="<alias>")` | Detect circular dependencies |
-
-### Alternative: LeanCTX (when SymDex unavailable or for AST-precise reads)
+### Primary: LeanCTX
 
 | Step | Tool | Purpose |
 |------|------|---------|
@@ -48,7 +35,20 @@ Create a detailed plan before making any code changes using **efficient tools fi
 | 12 | `ctx_review action=review` | Full review: impact + callers + test discovery |
 | 13 | `ctx_quality action=report` | Project health score + hotspots |
 
-### Alternative: LeanCTX CLI (when MCP unavailable)
+### Fallback: SymDex CLI (code-symbol lookup only)
+
+Only when lean-ctx cannot answer a symbol question (e.g. cross-repo symbol search outside the current workspace):
+
+```bash
+symdex search "<name>"          # find functions/classes by name across indexed repos
+symdex find "<name>"            # exact symbol lookup
+symdex callers "<fn>"           # who calls it (indexed repos)
+symdex callees "<fn>"           # what it calls
+symdex outline <file>           # symbols in one file
+symdex text "<term>"            # single-term text search (multi-word fails)
+```
+
+### LeanCTX CLI (when MCP unavailable)
 
 ```bash
 lean-ctx read <file> -m signatures    # AST signatures
@@ -60,15 +60,15 @@ lean-ctx graph impact <file>          # reverse deps
 lean-ctx health                       # code health score
 ```
 
-**Fallback**: If neither SymDex nor LeanCTX is available, use `grep_search` / `read_file` only for the specific files identified.
+**Fallback**: If lean-ctx and the SymDex CLI are both unavailable, use `grep_search` / `read_file` only for the specific files identified.
 
 ## Instructions
 
 1. **Do not edit files while preparing the plan.**
-2. **Build context pack** — `build_context_pack(repo="<alias>", query="{{task_description}}")` for broad evidence.
-3. **Trace call graph** — For each symbol being refactored: `get_callers` + `get_callees` to find all affected code.
-4. **Get file outlines** — `get_file_outline` for each affected file (not full reads).
-5. **Check for circular deps** — `find_circular_deps(repo="<alias>")` to detect cycles.
+2. **Compose context** — `ctx_compose task="{{task_description}}"` for ranked files + inline symbols (broad evidence).
+3. **Trace call graph** — For each symbol being refactored: `ctx_callgraph action=callers` + `action=callees` to find all affected code.
+4. **Get file outlines** — `ctx_read mode=map` (or `mode=signatures`) for each affected file (not full reads).
+5. **Check for circular deps** — `ctx_graph action=impact` / `ctx_quality action=report` to detect cycles and hotspots.
 6. **Identify affected files, ownership boundaries, dependencies, and likely hidden coupling** using call graph evidence.
 7. **Plan changes in a safe sequence**: contracts/types first → implementations → callers → tests → cleanup.
 8. **Include verification steps between phases** and a final validation command.
@@ -95,9 +95,9 @@ If the request is too ambiguous to plan safely, ask concise clarifying questions
 | path/to/file | modify/create/delete | blocks X, blocked by Y | N callers | calls M symbols |
 
 ### Blast Radius Analysis
-- Total callers of primary symbols: [count from `get_callers`]
-- Total callees of primary symbols: [count from `get_callees`]
-- Circular dependencies: [from `find_circular_deps`]
+- Total callers of primary symbols: [count from `ctx_callgraph action=callers`]
+- Total callees of primary symbols: [count from `ctx_callgraph action=callees`]
+- Circular dependencies: [from `ctx_quality action=report`]
 
 ### Execution Plan
 
@@ -110,7 +110,7 @@ If the request is too ambiguous to plan safely, ask concise clarifying questions
 - [ ] Verify: [how to check]
 
 #### Phase 3: Callers
-- [ ] Update all callers identified by `get_callers`
+- [ ] Update all callers identified by `ctx_callgraph action=callers`
 - [ ] Verify: run tests
 
 #### Phase 4: Tests
