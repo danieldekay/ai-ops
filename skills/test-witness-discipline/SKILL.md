@@ -12,7 +12,7 @@ description: >
   "deferred verification", "wait cap", "bounded wait".
 author: Daniel Kaesmayr
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: meta
   overlay_of:
     - "obra/superpowers/test-driven-development"
@@ -106,6 +106,31 @@ A deferred verification is a first-class outcome, not a failure; report:
 `status: deferred_verification`, `why: <wait cap reached / external dependency
 / no shell access / blocked by runtime>`, `next_step: <exact check or rerun>`.
 
+## 4. Gate evidence: capture exit codes unpiped
+
+`$?` evaluated after a pipeline is the LAST command's exit, not the gate's.
+`npm run css:check 2>&1 | tail -5; echo EXIT=$?` reports tail's 0 for a
+failing gate. This exact flaw has five recorded occurrences in the tmd_theme
+failure store (2026-10-24, 10-25, 10-26, 11-24, 12-07) — including a merge
+that ran past a red css:check because the pipe swallowed the exit code.
+
+Rule — a gate's exit code is only valid evidence when captured unpiped:
+
+```bash
+# Correct: redirect to a log, read $? directly
+cmd > /tmp/gate.log 2>&1; EXIT=$?
+# Correct: PIPESTATUS when a pipe is unavoidable
+cmd | tee /tmp/gate.log; EXIT=${PIPESTATUS[0]}
+# Wrong: EXIT=$? after any pipe (tail/grep/head/tee with the gate not first)
+```
+
+Quote the captured exit code alongside the gate's tail output in the same
+tool result, and re-check with a dedicated invocation when in doubt.
+
+One more subclass: named-capture idiom `EXIT=$(cmd | tail -1)` inside
+ctx_shell can come back empty when output is compressed/elided — prefer the
+redirect form for any command whose exit code you will cite.
+
 ## Verification
 
 - Every failing test asserted a specific error code/reason (not a generic
@@ -116,3 +141,5 @@ A deferred verification is a first-class outcome, not a failure; report:
   and a real integration test scheduled before ship.
 - No completion claim waits on a watch loop; anything unresolved is reported
   as `deferred_verification` with owner + next step.
+- Every gate exit code cited as evidence was captured unpiped (redirect or
+  `PIPESTATUS[0]`), never as `$?` after a pipe.
