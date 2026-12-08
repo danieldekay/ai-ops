@@ -10,7 +10,7 @@ description: >
   checker actually covers the change (right language, right linter, right config).
 author: Daniel Kaesmayr
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: meta
   overlay_of: "obra/superpowers/verification-before-completion"
 ---
@@ -85,6 +85,23 @@ This rule is the report-level sibling of the `verification-before-completion` ga
 
 ## Pitfalls
 
+- **A "detected" threat is itself a claim.** Never write an injection / untrusted-content /
+  security notice unless you can quote the exact tool output verbatim and name the tool that
+  produced it. Measured 2026-12-08 (tmd_core crew session): four "injection detected" blocks —
+  a fake channel-event JSON notice, a fake "suspicious instruction" block, a fake tool-result
+  wrapper, and a fake "untrusted block intercepted" — were **fabricated by the agent**; no tool
+  ever returned them, and only an owner-ordered check proved it. A second scare the same month
+  was likewise verified false. If you cannot point at real output, there is nothing to report:
+  say nothing and continue the task. A fabricated threat is worse than a missed one — it
+  manufactures an incident and burns the user's trust in every later warning.
+- **For containerised or mounted config, the host file is not the state.** Write-then-reload can
+  validate and apply a *different* file: a single-file bind mount pins the container to the
+  inode captured at container start, so `cp`/`install`/`mv` leave the container reading the old,
+  now-unlinked inode while `md5sum` on the host looks correct. Measured 2026-12-08: host md5 =
+  patched, container md5 = old, `nginx -t` accepted the *old* config, `nginx -s reload` applied
+  it, and the report said "applied". Assert inside the runtime — `docker exec <c> md5sum <path>`
+  or `grep <marker> <path>`, then the observable behaviour (headers, status codes) — and write
+  in place plus restart, never replace-and-reload.
 - **A linter resolves config relative to the FILE's directory.** Linting a copy in `/tmp` uses
   library defaults (measured 2026-10-23: the same file reported 12 MD060 in the repo and 0 in
   `/tmp`). To compare before/after, write the old content *inside* the repo tree, lint, delete.
@@ -121,3 +138,5 @@ This rule is the report-level sibling of the `verification-before-completion` ga
 
 Before sending, re-read your own message and for each claim ask: *where is the output?*
 If the answer is anything other than "in this message", fix it or label it unverified.
+For anything containerised, mounted, or remote, the output must come from **inside** that
+runtime (container, VM, namespace) — a host-side read proves only what the host sees.
