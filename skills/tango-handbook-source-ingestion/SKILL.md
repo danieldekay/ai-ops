@@ -8,6 +8,8 @@ updated: "2026-12-09"
 ## When to Use
 Use when ingesting any new source (Facebook post/thread, YouTube video, blog essay, article, podcast transcript) into the Tango Organizer Handbook knowledge graph at ~/Dokumente/Projects/tango-organizer-handbook (capital P in Projects — see Pitfalls) — i.e., Daniel says "ingest", "register this in the graph", or pastes source text/URL for the handbook. Not for blog-post ingestion (danieldekay.org uses the OUT-post convention instead) and not for graph reads (the `query` subcommand is read-only, no skill needed).
 
+Covers capture → SRC → register → commit only. Downstream graph authoring (TERM vocabulary, full CLM claim extraction, IDEA synthesis, CFG patterns, OUT outputs, pre-writing briefs, kg.py check/quote gate) is the **tango-handbook-kg-authoring** skill.
+
 ## Procedure
 1. Check for parallel writers first: cd ~/Dokumente/tango-organizer-handbook && git log --oneline -3 — if another session committed minutes ago, re-read shared files fresh before any edit and expect ID collisions.
 2. Dedupe: grep the source domain in knowledge/nodes/sources/*.md and in sources/research/social-media-feedback/register.md; allocate the register ID against the LATEST COMMIT (register IDs F1.., B1.., Y1.., T1.. collide across sessions — e.g. 2026-10-06 had two F12s).
