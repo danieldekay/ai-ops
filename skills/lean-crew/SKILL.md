@@ -148,3 +148,8 @@ The Human Owner initiates with one instruction, e.g.:
 > Use Lean Crew to deliver GitHub issue #123. Challenge the scope first. Implement the smallest accepted solution. Prepare it for release.
 
 Fallback: if Pi Messenger Crew integration is unavailable, this workflow remains fully usable with plain Pi sessions + OpenSpec + Beads + direct coordination. Repo-specific release commands, mandatory gates, and production authorization rules live in each repository and always take precedence.
+
+## Pitfalls
+
+- **Never truncate `git status` (repeat offense: 2026-10-24 tmd_theme, again 2026-12-08 hermes-scout #132).** Piping `git status -sb | head -N` hid a parallel session's uncommitted test file; it surfaced only after a branch switch carried it into a new feature branch. Rule: run FULL `git status --porcelain` before branch switch and before every commit. Foreign uncommitted work: stash with a descriptive message naming origin branch and state (e.g. "WIP: #131 gap tests, 3 failing RED state"), and before dropping the stash verify supersession evidence (e.g. all test/def names now exist on the integration branch and pass) — not just a hunch.
+- **Workers must not begin editing a shared file before its dependency task completes.** The crew planner may auto-start a dependent task while its predecessor is still in progress (observed 2026-12-08); verify `task.list` immediately after planning and use `task.reset` on an early-started dependent — do not rely on inter-worker warnings (message budget may be exhausted). See `crew-wave-operator` for the one-writer protocol.
