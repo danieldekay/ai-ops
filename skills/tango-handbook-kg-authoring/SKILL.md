@@ -87,6 +87,7 @@ uv run --with pyyaml python3 knowledge/scripts/kg.py validate   # or: .venv/bin/
 ```
 
 - `kg.py validate` must show **0 errors** (low-hundreds of pre-existing warnings are normal).
+- `kg.py quality` must pass (exit 0): no non-exempt node below the body floors (source 300 / claim 200 / term 200 chars; SCHEMA "body standards", 2026-12-09). `kg.py check` runs it after the quote gate and refuses to build while thin-node debt exists. Capture-pending nodes may append `Body floor exemption: <reason>` instead of being padded.
 - `kg.py check` = validate → register integrity → **quote gate** → build. The quote gate fails when `missing`/`no-raw-file` quote refs exceed `data/quote-baseline.json`; batches may fix, never regress. After a reviewed repair pass: `kg.py check --refresh-baseline` (prints old → new).
 - `kg.py build` regenerates graph.json + SQLite; verify node count delta equals nodes added.
 - Before staging shared files (register.md, graph.json): `git diff --cached` must contain ONLY this session's content. Commit message lists what was added/changed.
