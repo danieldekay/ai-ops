@@ -125,6 +125,15 @@ This rule is the report-level sibling of the `verification-before-completion` ga
   here.
 - **A full suite passing is not a claim about an uncollected file.** Check the runner's
   `roots`/`testPathIgnorePatterns` when the change lives outside them.
+- **A zero result needs proof the checker ran.** `grep -c` over the output of a command
+  that never executed counts 0 lines and looks like "clean". Measured 2026-12-09
+  (tango-organizer-handbook): ran a gate in a throwaway git worktree whose `.venv/` did not
+  exist (gitignored, untracked) — `python: no such file or directory` went to stderr, the
+  pipe still exited 0, the `grep -c` printed 0, and the false "0 missing" briefly read as
+  evidence. Before reporting a zero/empty finding, verify the checker itself executed:
+  nonzero output or a recorded exit status from the checker (not the pipe tail), or run it
+  again with the error stream shown. Corollary: any sandbox/worktree/secondary-environment
+  measurement must first prove the environment has the tooling the main tree has.
 - **A child's DONE is a hypothesis.** Re-run the gate yourself from `git`/logs; children have
   reported green gates while breaking CI (measured: a hard `require vendor/autoload.php` passed
   locally, failed CI which had no `vendor/`).

@@ -62,6 +62,11 @@ For batches (a channel's worth of transcripts), do NOT ingest serially. Fleet pa
 6. Parent collects lane reports (ctx_shell cat of artifact outputs — ctx_read cannot read ~/.pi), writes all register entries from them, updates the bucket count + stats table, runs gates, verifies the staged diff contains only this batch, commits.
 
 ## Verification (batch runs)
+0. After ANY pass that rewrites capture text (diarization cleanup, transcript formatting,
+   readability rebuilds): rerun the FULL `kg.py check` — not just `validate`. Measured
+   2026-12-09: a transcript-formatting commit shifted capture text under 23 existing quote
+   anchors and the quote gate stayed silently red for a whole session that had verified
+   only `validate`.
 1. `kg.py validate` reports 0 errors
 2. `kg.py build` output node/edge count increased by exactly the nodes added
 3. git diff --cached contains only content from this session
