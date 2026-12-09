@@ -108,6 +108,43 @@ swift run --package-path "$PARAKEET_PACKAGE" TangocynicParakeet \
 
 Skips outputs that already exist. Details: `references/parakeet.md`. **Do not** default to Whisper / faster-whisper while this skill is active.
 
+### 4b. Timestamped speaker diarization (optional, all-local)
+
+For multi-speaker recordings, produce a timestamped, speaker-labelled transcript with zero cloud dependencies — the vendored FluidAudio 0.12.4 (in `scripts/parakeet/.build/checkouts/`) ships an offline diarizer, and Parakeet's `ASRResult.tokenTimings` carries per-token times. Both run on Apple Silicon CoreML.
+
+```bash
+cd "$SKILL_DIR/scripts/diarize" && swift build -c release
+swift run -c release DiarizeTool <audio.(m4a|wav)> <out.timed-diarized.md> [out.speakers.tsv]
+```
+
+**Output format (emitted natively by the tool):**
+
+```
+# Timestamped acoustic diarization — <file>.wav
+
+ASR: Parakeet TDT v3 (local CoreML). Diarization: FluidAudio offline diarizer ...
+
+**[00:19:10–00:20:11] 3:** Definitely, definitely. I think that there's a term
+                        > in Italian that is massa critica. ...
+
+**[00:20:11–00:20:40] 2:** ...
+```
+
+- 100-col word wrap with `>` continuation aligned under the label; blank line between turns.
+- Orphan leading punctuation at a speaker switch (`. And so...`) is attached back to the previous turn automatically.
+- One ASR + one diarization pass per run; a 45-min audio takes ~2–4 min.
+
+**Identity mapping (manual, do not skip for quoting):**
+- Cluster IDs are acoustic, not identities. Map them via each cluster's first transcribed words (printed to stderr at run end) + total-speech-time ranking.
+- Quiet/variable audience mics are NOT separably clustered — they absorb into dominant clusters. Keep editorial (content-based) labels for those turns.
+- The acoustic pass can CORRECT editorial mislabels — diff label vs cluster per turn and adjudicate before committing.
+
+**Verification before committing (mandatory):**
+1. Losslessness: whitespace-stripped char-diff of the diarized text vs the raw Parakeet txt. Expect equality except (a) dropped `<unk>` tokens, (b) minor ASR run-to-run variance if the raw txt came from an earlier ASR run (record any word substitution in the commit message).
+2. If reformatting existing files, use `scripts/format_diarized.py` (idempotent; wraps, fixes orphan punctuation, never trust a non-idempotent formatter run twice without this check — a double pass once glued 8,633 `>` markers into text).
+
+**readable.md regeneration:** for capture sets with per-item `readable.md`, rebuild the body from the timed-diarized file (title + Source header + an italic provenance note + the turn blocks). For human-caption VTT items (no audio), parse cue timestamps from the `.en.vtt` instead — never from auto-captions.
+
 ### 5. Normalize each item
 
 Create one directory per item (`<stable-id>/`) with `raw/` holding the source transcript file, then:
