@@ -1,9 +1,9 @@
 ---
 name: "1password-service-account-auth"
 description: "Load, validate, and troubleshoot the 1Password service-account token flow used by Ansible control-plane repos (hermes-vps, g12 ansible) for community.general.onepassword lookups. ALSO use for ANY op read from an agent shell (any harness, any repo) — the SA token is the default for automation; personal sign-in is only for editing items or rotating tokens. Triggers: a playbook needs secrets from 1Password, any 'op item get/read' in an agent shell, the SA token is missing/expired/403ing, `op service-account create` 400s, or secret-write tasks silently skip. SA creation is retired — tokens are rotated in the web UI."
-version: 5
+version: 6
 created: "2026-09-20"
-updated: "2026-12-07"
+updated: "2026-12-19"
 ---
 
 ## When to Use
@@ -22,6 +22,10 @@ Ansible repo consumes secrets via the community.general.onepassword lookup backe
 8. When a secret-write task is skipped in the recap: check (a) the group_vars file actually loads — Ansible only loads group_vars/<name>.yml when an inventory group <name> exists; nest the host under that group, (b) the lookup's field name matches the item (Login items store the secret in their credential field), (c) the var is used so no default('') masks the skip.
 
 ## Pitfalls
+- 1Password web-UI "move to vault" does NOT move — it creates a COPY with a NEW UUID (verified 2026-12-19: OpenRouter hermes item). After any vault move, re-enumerate item IDs in the target vault (op item list by title) and repoint lookups to the new UUID; treat the source-vault original as a dead duplicate.
+- Service-account tokens are single-vault scoped: lookups into any other vault fail 403 (or "isn't a vault in this account" for name-based lookups). The loader script's scope comment is authoritative — check it before diagnosing.
+- A successful desktop-fallback `op read` does NOT prove the ansible lookup will work — diagnose lookup failures inside the lookup env (runner/SA token), never with a manual op read that may ride the personal session. Discriminator: "playbook lookup fails but manual probe works" = scope or auth-path mismatch, not a dead token.
+- When a replacement secret lands as a NEW item, update the item UUID in group_vars (old UUID stays valid-looking but points at the dead/expired item).
 - op whoami is NOT proof for a service account — stale/ACL-broken tokens pass whoami then 403 every read mid-playbook.
 - `op service-account create` 400 'The structure of request was invalid' = SA CAP REACHED, not bad args. Fix: revoke dead SAs in the web UI (Developer → Service accounts), and never mint new ones for ansible.
 - Item reads can work via desktop CLI integration even when `op whoami` says 'account is not signed in' — don't diagnose from whoami alone; probe a real item read.
