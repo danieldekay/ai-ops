@@ -238,6 +238,29 @@ write a markdown brief file and pass its path in the child prompt.
   in EVERY dispatch, and verify the child's fork first-message is the real
   brief before waiting (probe-first below is mandatory, not advisory).
 
+### Child shell hazards (measured 2026-12-19, scout-inversion fleet)
+
+- **Heredoc / compound `python3 -c` lines wedge the child's bash tool permanently.** A single command
+  mixing `python3 -c "..."` with embedded quotes or a `cat > file <<'EOF'` heredoc leaves the bash tool
+  open for 240s+ with no surviving process and a frozen session file; a queued steer cannot cancel an
+  in-flight bash call. Recovery is interrupt (that run only) then resume. Prevention: brief children
+  to put every check in the repo's own test file, never in a shell heredoc or `/tmp` scratch script.
+- **Never point a child at `~/mnt/*` (sshfs).** A read through the mount stalls the bash tool the same
+  way. Stage needed files locally first (`ssh hermes 'sudo -n tar …'`), give the child the local paths,
+  and allow ssh only as `ssh -o BatchMode=yes hermes 'sudo -n …'`.
+- **macOS has no `timeout` binary.** Do not brief `timeout N <cmd>`; the command dies with
+  `timeout: command not found`. Use pytest's own bounds or the harness timeout.
+- **Never let a child hand-type the workspace root.** The `/Users/danieldekay/Dokumente` →
+  `Dokmente` typo recurred (2026-12-07 memory, 2026-12-19 fleet) and one child ran
+  `rm -rf /Users/danieldekay/Dokmente`. Brief: `cd <worktree>` once then relative paths, or paste the
+  exact absolute root copied from tool output; forbid `rm -rf` / `rmdir -p` in the brief.
+- **Do not quote an unmeasured test count in the brief.** A brief that said "2 failing tests" handed a
+  child a suite with 20 failures and cost a supervisor round-trip. Say "run the full suite and report
+  the counts; do not trust my numbers".
+- **Gate wrappers run children with `cwd="/"`.** Any `SCOUT_SOURCE` / `PYTHONPATH` given to a
+  companion-gated suite must be absolute; a relative path silently breaks the tests (measured twice
+  this session).
+
 ## Fallback
 
 No lean-ctx CLI available in the child → same recipe minus the CLI lines: brief in
