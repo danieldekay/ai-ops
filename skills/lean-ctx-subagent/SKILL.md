@@ -9,7 +9,7 @@ description: >
   "session start for subagent".
 author: Daniel Kaesmayr
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   category: dev
   evidence: measured on tangoatlas 2026-09-27 (lean-ctx 3.10.4)
 ---
@@ -25,7 +25,7 @@ do not build dispatch on them.
 ## Measured ground truth (2026-09-27, do not re-litigate without new evidence)
 
 | Claim | Result |
-|---|---|
+| --- | --- |
 | Child gets global constitution | ✅ via AGENTS.md injection |
 | Child gets MCP ctx_* tools | ❌ never; CLI only |
 | `lean-ctx session task` in child | ⚠️ works BUT overwrites the parent's shared session.task |
@@ -50,7 +50,11 @@ Before any dispatch, the parent must provide a concrete brief that is read from 
 - `metric`: for any count or "how many" question, the artifact that produces the evidence (file glob, workflow, command) — never a bare number.
 - `metric_excludes`: what that count does not cover. A count without an exclusion list is not evidence.
 - `owner`: who is responsible for each gate or side-effect step.
-- `absolute_paths`: every filesystem location the child needs (repos, dirs, mounts), copied verbatim from prior tool output in the PARENT session — never from parent memory or repo docs, which can carry stale spellings. Children must never hand-construct absolute paths. (2026-12-07 tmd incident: brief omitted the ansible dir; the child wrote `/Users/dekay/...` wrong-username paths — even the repo's PRODUCTION_SERVER_ACCESS.md contained the stale spelling.) The brief must demand an `ls`/`head` verification of the landed location after any path-sensitive write.
+- `absolute_paths`: every filesystem location the child needs (repos, dirs, mounts), copied verbatim from prior tool output in the PARENT session —
+  never from parent memory or repo docs, which can carry stale spellings. Children must never hand-construct absolute paths.
+  (2026-12-07 tmd incident: brief omitted the ansible dir; the child wrote `/Users/dekay/...` wrong-username paths —
+  even the repo's PRODUCTION_SERVER_ACCESS.md contained the stale spelling.)
+  The brief must demand an `ls`/`head` verification of the landed location after any path-sensitive write.
 
 Parent preflight REQUIRED:
 
@@ -61,6 +65,16 @@ Parent preflight REQUIRED:
 5. If `shell: true`, the brief must say which commands the child may run, and the child must not invent additional shell actions.
 
 The child must confirm the effective capabilities in its first reply: `allowed_files=...`, `shell=<true|false>`, `gate_owner=<parent|child>`, `write_policy=<...>`, and `git_status_checked=<true|false>`.
+
+### 1a. Capability and write-hook preflight (mandatory)
+
+- Load `subagent-fleet-routing` and `subagent-failure-fallback` before choosing the agent or dispatch mode.
+- Any lane needing shell, git, pytest, ssh, or `lean-ctx` uses the shell-capable `worker-shell` agent with `async:true`.
+  Foreground children (`async:false`) do not load ambient shell/MCP tools; reserve them for read/edit lanes whose gates the parent owns.
+  Async shell-capable lanes still follow the CLI-only lean-ctx discipline below.
+- Check for active pi-plans runs before write lanes. An `accepted` run can enforce a read-only hook even when its progress ledger says inline execution finished;
+  obtain the owner's `stopped`/`done` disposition before editing.
+- Record the route decision and gate owner in the brief.
 
 > **3.11 update (measured 2026-10-21, lean-ctx 3.11.4):** first-class agent
 > identities now exist on the CLI: `lean-ctx agent register --id <id> --role
@@ -97,6 +111,7 @@ in child sessions — the worker-shell lesson). `explore` additionally produces
 blast radius and dead-code proof and never edits.
 
 Dispatch rules:
+
 - Recon lanes: `scout` first, `explore` when caller/callee chains or impact
   analysis are needed. Both MUST receive the starting package (paths, symbols,
   entry points) in the brief.
@@ -123,7 +138,7 @@ real-WordPress contract — was **4**. Same repo, same day, opposite conclusion.
 
 ### 2. Child prompt template
 
-```
+```text
 Task: <one-paragraph task>
 
 Pre-vetted file list from the parent (start here, do not explore widely):
@@ -209,17 +224,22 @@ write a markdown brief file and pass its path in the child prompt.
 - One command per tool call. Do not bundle multiple commands into a single shell line.
 - Never use inline interpreters to do one-off logic: no `node -e`, `python3 -c`, `perl -0pi`, or similar one-liners as a substitute for a proper script or tool call.
 - No speculative chained commands (`&&`, `||`, or shell globbing) unless the brief explicitly authorizes the exact sequence and the result is required for the task.
-- After a `BLOCKED` result or repeated failure on the same command pattern, stop retrying variants of the same failed approach. Change the method, narrow the probe, or use a structured tool.
+- After a `BLOCKED` result or repeated failure on the same command pattern, stop retrying variants of the same failed approach.
+  Change the method, narrow the probe, or use a structured tool.
 - Prefer a structured tool (read/search/edit/runner) over ad-hoc shell pipelines when the tool can answer the question directly.
 - If the task requires shell access, the brief must say so up front and the child must name its effective `shell: true|false` state before editing.
-- Never put backticks or `$(...)` inside a shell `-m` / `-c` argument: the shell substitutes them before the tool sees the text. A `git commit -m "...`metric`..."` silently dropped the word (measured 2026-10-24). Write the message/body to a file and pass the file (`git commit -F /tmp/msg`).
+- Never put backticks or `$(...)` inside a shell `-m` / `-c` argument: the shell substitutes them before the tool sees the text.
+  A `git commit -m "...`metric`..."` silently dropped the word (measured 2026-10-24).
+  Write the message/body to a file and pass the file (`git commit -F /tmp/msg`).
 
 - ❌ Mandating `lean-ctx overview` in a scoped child task — 15K tok of tree, zero task signal
 - ❌ Child runs `lean-ctx session task` — clobbers the parent's triage signal
 - ❌ Telling a child to call `ctx_share`/`ctx_compile`/`ctx_agent` — tools don't exist there
 - ❌ Building dispatch on ctx_agent/ctx_task/ctx_workflow — hidden Research substrate, disabled
 - ❌ Recording durable facts with `lean-ctx knowledge remember` — store is noise-polluted; use wiki
-- ❌ Running `lean-ctx knowledge consolidate` (or `--all`) after cleaning the knowledge store — it re-imports the session diary as new facts and re-creates the junk (measured: 0 facts → 7 immediately). If a clean is needed, remove items and skip consolidate; never consolidate as a "tidy-up" step.
+- ❌ Running `lean-ctx knowledge consolidate` (or `--all`) after cleaning the knowledge store — it re-imports the session diary as new facts
+  and re-creates the junk (measured: 0 facts → 7 immediately). If a clean is needed, remove items and skip consolidate;
+  never consolidate as a "tidy-up" step.
 - ❌ Trusting "DONE" without re-running the gate tool yourself
 - ❌ Telling a child to switch to the NATIVE `edit` tool after it read files with `ctx_read`
   (measured 2026-10-23, tmd_core lane): native `edit` requires a prior NATIVE `read` of that
@@ -293,10 +313,17 @@ run disjoint lanes in parallel — no worktrees needed:
 
 ## Dispatch failure protocol (validated 2026-10-04, round-9 FB session)
 
-- PROBE-FIRST IS MANDATORY: before fanning out, verify each child's fork session first-user-text is the real task (6-char "Task: " = the empty-task sticky emission). With sticky emission active, the only reliable delivery channel is the supervisor reply: let the child block on its supervisor request, answer with "read <brief-path> and execute it exactly".
-- **Self-inflicted empty-task variant (added 2026-10-21):** empty briefs are usually the DISPATCHER's own omission (task field missing, `agent` passed instead of `workflow: true`) — fix the call, don't blame the harness. Verified recovery: reply to the blocked child's supervisor ask with the full brief; steer only works for running (non-blocked) children.
+- PROBE-FIRST IS MANDATORY: before fanning out, verify each child's fork session first-user-text is the real task
+  (6-char "Task: " = the empty-task sticky emission). With sticky emission active, the only reliable delivery channel is the supervisor reply:
+  let the child block on its supervisor request, answer with "read <brief-path> and execute it exactly".
+- **Self-inflicted empty-task variant (added 2026-10-21):** empty briefs are usually the DISPATCHER's own omission
+  (task field missing, `agent` passed instead of `workflow: true`) — fix the call, don't blame the harness.
+  Verified recovery: reply to the blocked child's supervisor ask with the full brief; steer only works for running (non-blocked) children.
 - Check the known-failure skill (subagent-workflowscript-triage) at the FIRST subagent rejection — identical repeated rejections are a documented signature, not a transient error.
-- lean-ctx has no line-numbered read: `lean-ctx raw` is a shell wrapper (a file path executes as a command) and `lean-ctx read` emits no line numbers. Reviewer lanes citing file:line evidence use the native read tool for evidence (lean-ctx read for orientation, `lean-ctx raw "sed -n 'X,Yp'"` for exact windows).
+- lean-ctx has no line-numbered read: `lean-ctx raw` is a shell wrapper (a file path executes as a command) and `lean-ctx read` emits no line numbers.
+  Reviewer lanes citing file:line evidence use the native read tool for evidence
+  (lean-ctx read for orientation, `lean-ctx raw "sed -n 'X,Yp'"` for exact windows).
+
 ## Worker capability mismatch (validated 2026-10-24, tmd_theme ETVL/ECI session)
 
 - Some worker profiles resolve WITHOUT a shell tool even when the brief says
@@ -312,4 +339,3 @@ run disjoint lanes in parallel — no worktrees needed:
 - Parent-side gate ownership: after a shell-less child lands edits, the PARENT
   runs the gate commands and steers the result back to the child for its final
   report. Budget one extra round-trip per shell-less lane.
-
