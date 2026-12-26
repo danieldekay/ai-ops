@@ -12,7 +12,7 @@ description: >
   `handoff` (structured block format) skill for the handoff part.
 author: Daniel Kaesmayr
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   category: meta
 ---
 
@@ -34,6 +34,41 @@ Never edit Codex registry, summary, raw-memory, rollout-summary, or skill files
 directly. Do not duplicate narratives, retain transcripts, or store secrets.
 For Pi, Copilot, or Cursor, follow that harness's own memory policy; Codex
 keeps those stores read-only.
+
+### Pi Roam harness mappings
+
+On Pi Roam the generic tool names in this skill resolve as follows. These
+mappings apply everywhere the named tool appears (Passes 2–6, routing table).
+
+- **`ask_user_question` does not exist.** Present the Pass 4 proposal table in
+  chat, then ask per-write approval as a short numbered list in the same
+  message (one numbered item per proposed write, each answerable with
+  yes/no). Wait for the reply before writing. Never collapse several writes
+  into one question.
+- **`memory_add` / `memory_search` (failure store) do not exist.** Recurrence
+  check: search the user's skill library and AGENTS.md files for the flaw's
+  keywords (the canonical repo `~/coding/ai-ops/skills/` is searchable with
+  grep). A confirmed repeat offense gets a skill patch at the canonical
+  source or an AGENTS.md rule — the same mechanisms as elsewhere; there is
+  simply no separate failure store.
+- **`ctx_session` / `ctx_knowledge` (lean-ctx) are usually not wired into a
+  Roam workspace.** Session state persists via Roam's own session layer:
+  compaction keeps earlier context and the agent's context tools can search
+  it — do not duplicate it into files. Durable facts and wiki-worthy insight
+  route to the Zettelkasten (`zk_create_note` via the zettelkasten MCP) or
+  project AGENTS.md instead. If lean-ctx MCP tools happen to be available in
+  the workspace, use them as written.
+- **`gh_issue` tool does not exist.** Create GitHub issues with
+  `gh issue create` in the shell.
+- **Handoff:** Roam has a native `handoff` tool that continues the run in a
+  fresh context. Use it only when the person asks for a handoff; otherwise
+  output the structured markdown block in chat, exactly as Pass 6 prescribes.
+  Roam's compaction — not a ledger file — is the default resume mechanism.
+- **Task-system detection (Pass 5) is unchanged:** `git`, `bd` and `gh` all
+  run in the Roam shell.
+- **Skill health (Pass 3) is unchanged:** canonical source is
+  `~/coding/ai-ops/skills/`; publish with `publish-skill.sh` per
+  `skill-publish-flow`. Never edit installed copies under `~/.agents/skills`.
 
 ## Pass 1 — Learning scan
 
