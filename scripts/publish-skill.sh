@@ -86,9 +86,11 @@ declare_check() {
   local s="$1"
   if grep -qF "skills/$s/" "$MANIFEST" 2>/dev/null; then return 0; fi
   if [ "$DECLARE" = 1 ] && [ "$DRY" = 0 ]; then
-    # insert right under the `dependencies:` list header, same indent as siblings
+    # insert right under the `  apm:` list header inside dependencies (2-space
+    # indent for apm:, 4-space for entries) — inserting under `dependencies:`
+    # itself breaks YAML (measured 2026-12-26)
     awk -v ins="    - danieldekay/ai-ops/skills/$s/" '
-      !done && /^dependencies:/ { print; print ins; done=1; next } { print }
+      !done && /^  apm:$/ { print; print ins; done=1; next } { print }
     ' "$MANIFEST" > "$MANIFEST.tmp" && mv "$MANIFEST.tmp" "$MANIFEST"
     grep -qF "skills/$s/" "$MANIFEST" || { echo "FAILED to declare $s in $MANIFEST" >&2; return 1; }
     echo "DECLARED: $s (added to $MANIFEST)"
