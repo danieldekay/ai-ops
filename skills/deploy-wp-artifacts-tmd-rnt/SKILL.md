@@ -5,8 +5,26 @@ version: 1
 created: "2026-09-12"
 updated: "2026-09-12"
 ---
+## ⚠️ TMD DEPLOY PATH SUPERSEDED (Core #192, owner decision 2026-11-25; re-confirmed 2026-12-27)
+
+The TMD sections of this skill (tmd_core/tmd4 via `deploy/scripts/deploy.sh` rsync) are **STALE**. The
+retired transport (gh #196, 2026-12-08) and the current canonical model are:
+
+1. **Release state via git-flow**: release.sh engine → `develop == main`, tag, push `release/v*`
+   branch → fires the package workflow (`release-tmd-core-package.yml` / `release-tmd-next-package.yml`).
+2. **Prod deploy via GitHub Actions**: `workflow_dispatch` of `deploy-prod.yml` /
+   `deploy-tmd-next-prod.yml` with the pinned `release_run_id` of the package build; `dry_run=true`
+   first (verify digest + source SHA + plan), then `dry_run=false` — **the dispatch IS the authorization**.
+   Never re-derive this route from repo scripts: `wiki_recall` the ruling (source page
+   `obs-2026-11-25-tmd-prod-deploy-release-artifact-model-both-repos-dispatch-a`) first. (3rd recurrence
+   of agents misrouting to the fallback — 2026-12-27.)
+3. `deploy/scripts/prod-deploy.sh` + 1Password biometric = **manual FALLBACK only** (Actions
+   unavailable/undesired). The legacy `deploy.sh` rsync path was retired 2026-12-08.
+
+The RNT (Ansible) sections below remain current.
+
 ## When to Use
-Use when deploying or validating deployment of any of the four WordPress consumer repos: tmd_core (plugin), tmd4 (theme) via the shared TMD toolkit deploy scripts, or rnt_core (plugin), rnt_theme (theme) via the Ansible artifact playbook. Trigger words: deploy, dry-run, release to production, push artifact to G12, verify deployment. Always dry-run/ansible --check first; only real-deploy after explicit user approval.
+Use when deploying or validating deployment of rnt_core (plugin) or rnt_theme (theme) via the Ansible artifact playbook, or when operating the MANUAL FALLBACK for tmd_core/tmd4 (`deploy/scripts/prod-deploy.sh`). For the standard TMD prod deploy, use the gh-dispatch model above — not this skill's TMD procedure. Trigger words: deploy, dry-run, release to production, push artifact to G12, verify deployment. Always dry-run/ansible --check first; only real-deploy after explicit user approval.
 
 ## Procedure
 1. REPO PATHS: tmd_core=/Users/danieldekay/Dokumente/projects/programmieren/tmd_core, tmd4=/Users/danieldekay/Dokumente/projects/programmieren/tmd4, rnt_theme=/Users/danieldekay/Dokumente/projects/programmieren/rnt_theme, rnt_core=/Users/danieldekay/Dokumente/projects/programmieren/rnt_core. Ansible repo=/Users/danieldekay/Dokumente/projects/servers/ansible (read AGENTS.md + .github/skills/g12-ops/SKILL.md first for auth canon).
