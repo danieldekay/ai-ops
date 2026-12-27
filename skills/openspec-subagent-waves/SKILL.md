@@ -10,7 +10,7 @@ description: >
   shared-tree hazards (generated artifacts, parallel sessions, post-commit-only gates).
 author: Daniel Kaesmayr
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   category: dev
   validated: "2026-10-24 tmd_theme ETVL + ECI session"
 ---
@@ -50,6 +50,36 @@ git; children own scoped edits and gates.
 7. **Close-out:** spec sync (diff review: exactly which requirements
    added/modified), CHANGELOG, evidence comment on the tracking issue, then
    parent commits, then post-commit-only gates, then archive + close the bead.
+
+## Provider Quota Expiry (ChatGPT/Codex runners)
+
+When worker models ride a quota-limited provider, quota can expire mid-wave with tasks open
+(measured 2026-12-27 llm-cr closeout: Codex `usage limit has been reached` killed a recovery
+wave mid-task; OpenRouter timed out in the same window). Schedule as if the provider can die
+at any moment:
+
+- **Probe before fan-out.** Before spawning N workers on a provider, send one trivial cheap
+  request on that exact provider/model/profile. On `usage limit reached` / 401 / 429, fail over
+  or wait — don't burn the wave.
+- **Stagger.** Dispatch the first wave alone; fan out the rest only after it returned real work
+  (proves the profile works and quota is alive). A dead first wave costs nothing; a dead fan-out
+  costs everything.
+- **Fail over, don't retry blindly.** On `model_error … usage limit reached`, re-dispatch the same
+  brief on the fallback chain (Codex → OpenRouter alternate → cheaper model → lead inline with an
+  economical model). Record the provider switch in the task or handoff note. Cap blind retries at
+  one; repeated instant failures mean the window is closed, not that the brief is broken.
+- **Interruptible briefs.** Every brief must be answerable in parts: require workers to report
+  partial evidence (files touched, gates run, what remains) even when they fail. Quota death must
+  not equal work loss — on-disk state plus a partial report is recoverable (2026-12-27:
+  preserved partial proof/language/register work from six quota-hit or timed-out workers).
+- **Lead stays local.** Lead verification (pytest, ruff, mypy, openspec validate, git) is
+  deterministic and needs no model quota. While the provider is down, run those gates and commit
+  verified work instead of idling or editing worker files blind.
+- **Schedule by quota economics.** Put quota-heavy implementation and review waves early in the
+  quota window; deterministic lead work and reading last. If the reset time is known, mark blocked
+  tasks with the window ("resumes after <time>") instead of polling.
+- **Never close a task from a quota-failed partial.** A partial report is recovery input, not
+  evidence of completion. Re-dispatch or take over with fresh gates before any checkbox flips.
 
 ## Pitfalls
 
