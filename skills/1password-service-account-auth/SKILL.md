@@ -30,6 +30,9 @@ Ansible repo consumes secrets via the community.general.onepassword lookup backe
 - `op service-account create` 400 'The structure of request was invalid' = SA CAP REACHED, not bad args. Fix: revoke dead SAs in the web UI (Developer → Service accounts), and never mint new ones for ansible.
 - Item reads can work via desktop CLI integration even when `op whoami` says 'account is not signed in' — don't diagnose from whoami alone; probe a real item read.
 - In pi agent shells, eval/source at command position is permanently blocked and env does not persist across shell invocations — never write one-off /tmp wrapper scripts; the repo scripts handle the personal sign-in internally.
+- Non-tty concealed reads: `op item get <id> --fields password --reveal` prints EMPTY in agent shells (no TTY for the reveal prompt). Read CONCEALED fields via `op item get <id> --vault <v> --format json | jq -r '.fields[] | select(.label=="password") | .value'` instead (validated 2026-12-30).
+- SA-scoped reads REQUIRE `--vault <name>` on every item get — otherwise "a vault query must be provided when this command is called by a service account".
+- Schema-odd items (custom SSH-key items etc.) can make plain `op item get` fail with "'private_key' isn't a field" — fall back to `op read "op://<vault>/<item>/<field>"` per field, or a personal session.
 - An all-ok play recap can still be silently broken: `when: (var | default('')) | length > 0` skips tasks when the var is undefined — a missing inventory group for the group_vars file is the classic cause.
 - Never print or log the token or secret value: verify by length only (wc -c) and by owner/mode on the destination file.
 
